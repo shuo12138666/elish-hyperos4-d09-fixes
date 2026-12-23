@@ -1,0 +1,12 @@
+# elish_os4_D09_大硕鼠_v1.0 SHA-256 Checksums (2026-12-23)
+# Author: 大硕鼠 (based on upstream elish OS4.0.6.13.XLZCNXM.D09 node9)
+
+385f4925d9ffcca3de00634c1532fc84977eaa2726aa73810a04cd2142f22d5f  01_完整线刷包/资料与清单/images/super.img
+d63207b1de42f07020ee52cbdf16dcfbe7255a0f2770a2decc235e1519b0e363  01_完整线刷包/资料与清单/images/boot.img
+bbe41bc1962daaebf8d4b9a3aaa4b164227b91f9152323b9b7b25182f9bd2e72  01_完整线刷包/资料与清单/images/boot_normal.img
+2f3cf9638670ede939d2bd3da22335d73ad720d67b36ee66d68c646ca7e67413  01_完整线刷包/资料与清单/images/boot_skyward.img
+4aa1d0c49d4502fccf8791308b9ffd203d607fe6575d41b6e00bf55ce3c31315  01_完整线刷包/资料与清单/images/boot_ksu_v331.img
+668f7a26912e3796eee18886984c88c9f278726f9b646a02b3f9e41983313266  02_独立KernelSU模块/elish_multiapp_volume.zip
+ebd5580d61230f2d9f6b8eb66bf27aa08fcc670d3ed100c6c5c9447d871d9d67  02_独立KernelSU模块/elish_power_ab.zip
+4be4864a277f685f51031d1b827facaf2e1cc984b926c237ba3319984682da28  02_独立KernelSU模块/elish_pogo_usb.zip
+2ac38b852c7e4cfd2911e762f0a1d6ac4def45367fa13680c2d839bdc2574817  03_通用取证工具/elish_diag_collector.zip
