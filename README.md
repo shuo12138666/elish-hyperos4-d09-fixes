@@ -1,7 +1,11 @@
 # Xiaomi Pad 5 Pro (`elish`) — HyperOS 4 (D09) 修复整合版 & KernelSU 模块套件
+![Device](https://img.shields.io/badge/Device-Xiaomi%20Pad%205%20Pro%20(elish)-orange)
+![Android](https://img.shields.io/badge/Android-17%20(HyperOS%204%20D09)-blue)
+![Release](https://img.shields.io/github/v/release/shuo12138666/elish-hyperos4-d09-fixes)
+![KernelSU](https://img.shields.io/badge/Root-KernelSU-success)
 
 - **整合修复作者**：大硕鼠 (`大硕鼠12138`)
-- **当前版本**：`v1.0`（2026-12-23）
+- **当前版本**：`v1.0.0`（2026-12-23）
 - **适配机型**：Xiaomi Pad 5 Pro Wi-Fi（代号 `elish`，型号 `M2105K81AC`）
 - **上游基底**：酷安原移植包 `elish OS4.0.6.13.XLZCNXM.D09 node9`（2026-12-19 音效双清可用版，Android 17 / SDK 37，内核 `4.19.325-perf-gc22fd1a13cba`）
 
