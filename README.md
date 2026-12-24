@@ -30,7 +30,7 @@
 
 - **Google Drive（完整线刷包压缩包）**：[点击下载](https://drive.google.com/file/d/1W3J2wTrYMGhXMr15wdkj4uaXgKDsWxnu/view?usp=drive_link)
 - **OneDrive（完整分享目录）**：[点击访问](https://1drv.ms/f/c/374a711d9199b56c/IgDNNO6VDFcSQLr9NdSqCxXdAfG5vckFJuO6I45-4iwxijk?e=S982m6)
-- **国内网盘分流（征集补链 🙏）**：(https://pan.baidu.com/s/1cE2yDK8q9_hprd7EG8IuXw?pwd=ianp 提取码:ianp)(Quark:链接：pan.quark.cn/s/72f5eb7ef9fc?pwd=NRik
+- **国内网盘分流（征集补链 🙏）**：(https://pan.baidu.com/s/1cE2yDK8q9_hprd7EG8IuXw?pwd=ianp 提取码:ianp)(Quark:链接：https://pan.quark.cn/s/72f5eb7ef9fc?pwd=NRik#/list/share
 提取码：NRik)
 （来自酷安用户雾雨落残樱 UID:1667863)
 
