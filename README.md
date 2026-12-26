@@ -31,7 +31,8 @@
 - **OneDrive（完整分享目录）**：[点击访问](https://1drv.ms/f/c/374a711d9199b56c/IgDNNO6VDFcSQLr9NdSqCxXdAfG5vckFJuO6I45-4iwxijk?e=S982m6)
 - **百度网盘（国内分流）**：[点击访问](https://pan.baidu.com/s/1cE2yDK8q9_hprd7EG8IuXw?pwd=ianp)（提取码：`ianp`）
 - **夸克网盘（国内分流）**：[点击访问](https://pan.quark.cn/s/72f5eb7ef9fc?pwd=NRik#/list/share)（提取码：`NRik`）
-  > 国内分流感谢酷安用户 **雾雨落残樱**（UID：`1667863`）补链 🙏
+- **123网盘（国内分流）**: [点击访问](https://1748563.share.123pan.cn/123pan/rzJ9-rRxkd). (提取码：`Jjne`)
+  > 国内分流感谢酷安用户 **雾雨落残樱**（UID：`1667863`）和**杀戮碎岛つ** (UID:`1314189`)补链 🙏
 
 ### 2. 独立 KernelSU 模块 ＋ 通用取证工具 ＋ 校验清单
 请直接前往 [**Releases (v1.0.0)**](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/latest) 下载：
