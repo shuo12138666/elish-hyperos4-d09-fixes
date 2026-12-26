@@ -31,7 +31,8 @@
 - **OneDrive（完整分享目录）**：[点击访问](https://1drv.ms/f/c/374a711d9199b56c/IgDNNO6VDFcSQLr9NdSqCxXdAfG5vckFJuO6I45-4iwxijk?e=S982m6)
 - **百度网盘（国内分流）**：[点击访问](https://pan.baidu.com/s/1cE2yDK8q9_hprd7EG8IuXw?pwd=ianp)（提取码：`ianp`）
 - **夸克网盘（国内分流）**：[点击访问](https://pan.quark.cn/s/72f5eb7ef9fc?pwd=NRik#/list/share)（提取码：`NRik`）
-  > 国内分流感谢酷安用户 **雾雨落残樱**（UID：`1667863`）补链 🙏
+- **123网盘（国内分流）**: [点击访问](https://1748563.share.123pan.cn/123pan/rzJ9-rRxkd). (提取码：`Jjne`)
+  > 国内分流感谢酷安用户 **雾雨落残樱**（UID：`1667863`）和**杀戮碎岛つ** (UID:`1314189`)补链 🙏
 
 ### 2. 独立 KernelSU 模块 ＋ 通用取证工具 ＋ 校验清单
 请直接前往 [**Releases (v1.0.0)**](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/latest) 下载：
@@ -71,12 +72,21 @@
 | ⑥ 防随机重启模块 (`pm_keep_c29.ko`) | 🔒 绝对保留 | 零修改，整个 `vendor_a` 分区保持逐字节原始哈希 | 严禁卸载/替换，切换 `deep` 前强制核验已加载 |
 
 ---
+## 已知问题、硬件限制与避坑提醒（Known Issues）
 
-## 已知问题与硬件限制
+- **2.5 寸移动机械硬盘 OTG 热插拔（部分盘盒受影响）**
+  - **现象**：普通 U 盘热插拔正常；部分 2.5 寸机械硬盘开机前插着可识别，运行时热插拔出现指示灯常亮、盘片不转且无枚举。
+  - **已确认证据（2026-12-25）**：本机 4.19.325 内核无 `/sys/class/usb_role/` 节点；Type-C OTG 走 `a600000.ssusb`（`usb3`/`usb4`），另一套 `a800000.ssusb`（`usb1`/`usb2`）为常驻内部总线。失败现场稳态读数 `voltage_now` 约 `4.99V`（`4992816` µV），未见 `pm8150b` OCP 锁死关断日志，但 `a600000.ssusb` 默认 `autosuspend_delay_ms=1000`（约 `1.1s` 退回 `DWC3 in low power mode`）；定向 `authorized` 复位仅偶发恢复一次，叠加 `power/control=on` 及 `mode` 复位仍无法拉起已疑带电假死的盘盒（仍不排除冷启动瞬间压降）。
+  - **建议方案**：连接机械硬盘时使用**带 PD 外接供电的 Type-C 扩展坞**。完整实验记录见本仓库 OTG Issue。
+- **严禁更新 KernelSU 内核**
+  - `elish` 为非 GKI `4.19.325` 内核且依赖 `pm_keep_c29.ko`，请保持 **KernelSU v3.3.1**，不要在管理器内点击“更新内核”或跨大版本覆盖管理器。
+- **谨慎混装第三方 OTG / 电源模块**
+  - 避免安装带有后台高频轮询、默认强制打开 USB 调试/写公钥、无卸载回滚，或提供强改 `5000000`（5A）电流上限选项的第三方模块；若自写 OTG 脚本，切勿使用 `/sys/bus/usb/devices/usb*/authorized` 通配符误操作 `usb1`/`usb2`。
+- **首刷功耗观察提示**
+  - 刚刷完系统后 `com.xiaomi.aicr` 等组件初始化会短暂拉高耗电，测待机续航前建议先静置充电并让系统稳定一晚；目前 `deep` 实测基线（约 `27.8 mAh/h`）仍欢迎补充 8–12 小时跨夜样本。
+- **已验证日常生态**
+  - `KernelSU v3.3.1` + `Shizuku`（开机自启 + 无限制后台）+ `InstallerX-Revived` 运行稳定。
 
-| 现象 | 当前状态 | 定位结论与临时方案 |
-| :--- | :--- | :--- |
-| **2.5 寸移动机械硬盘 OTG 热插拔无枚举** | 待社区对照测试 | 普通 U 盘正常；机械硬盘插着重启可识别，运行时热插拔无响应。抓包显示 `pm8150b_charger` / `msm-dwc3` / `xhci` 均正常拉起（`[host] device` / `[source] sink`），但约 `1.87s` 内无设备枚举且无 `over-current` 报错，盘片起转约半秒后停转；临时关闭 DWC3 自动休眠（`power/control=on`）后仍无变化，初步倾向于单口 OTG 5V 供电带不动冷启动浪涌。**临时方案**：建议使用带 PD 外接供电的 Type-C 扩展坞，欢迎在 [Issue](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/issues) 中补充对照测试结果。 |
 
 ---
 
