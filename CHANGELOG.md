@@ -1,19 +1,20 @@
 # Changelog
 
-本项目遵循语义化版本号记录变更；完整线刷整合包仅在攒够经实机验证的修复时重打包发布，小改动优先通过文档或独立 KernelSU 模块迭代。
+本项目遵循语义化版本号记录变更；完整线刷整合包仅在攒够经实机验证的修复时重打包发布，小改动与诊断工具优先通过文档、独立 KernelSU 模块或工具包迭代。
 
-## [Unreleased] — 2026-12-25（文档与排查归档）
+## [2026-12-26] — 工具升级、红线审计与 OTG 机械硬盘救援 Beta
 
-### Documentation & Findings
-- 补充 OTG 2.5 寸机械硬盘热插拔复测结论：确认 `elish` 4.19.325 内核无 `/sys/class/usb_role/`，记录双 USB 控制器拓扑（`a800000.ssusb` 常驻 `usb1`/`usb2`，`a600000.ssusb` 动态 `usb3`/`usb4`）、`voltage_now=4992816`（约 `4.99V`）稳态读数与 `autosuspend_delay_ms=1000` 行为。
-- 评估并暂停手动零轮询 OTG 软复位模块实验（`elish_otg_reset` 仅留作本地实验，不作为正式模块发布）；日常机械盘建议改用带 PD 外接供电的 Type-C 扩展坞。
-- 新增 `docs/DEBUGGING.md`，汇总防断行 Termux 单行取证命令与基线复核清单。
-- 在 README 中新增已知问题、第三方 OTG 模块避坑与首刷功耗测试提醒。
-
-### Planned (假期后待跟进)
-- 汇总 `elish_pogo_usb`（Beta）原装磁吸键盘真机回传日志与开启 `pogo_kb_daemon` 后的待机数据。
-- 收集 8–12 小时跨夜 `deep` 待机与 `wakeup_sources` 样本。
-- 后续小版本按需加固 `elish_power_ab` 中对 `pm_keep_c29.ko` 的本体校验，并在 `elish_diag_collector` 中补入双 USB 拓扑与 `appops` 只读采集项。
+### Added & Fixed
+- **一键取证工具升级至 `v1.2.0`**（[`elish_diag_collector-v1.2.0.zip`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.0)，关闭 `AUD-005`）：
+  - 支持 Windows 双击交互式引导选择是否启用 Root 采集，无需手动敲命令行或复制长命令；
+  - 集成 `pstore` + `dropbox` 崩溃黑匣子与双 USB 拓扑、`appops`、唤醒源 Top 25 等只读日志；
+  - 默认开启 PII 自动脱敏（自动屏蔽序列号、MAC、IMEI/ICCID 与本机路径），同时提供平板本机单文件只读脚本 [`tools/collect_elish_diag.sh`](./tools/collect_elish_diag.sh)。
+- **2.5 寸机械硬盘 OTG 假死根因闭环与高阶实验模块**（[`otg-recover-v1.0.0-beta`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/otg-recover-v1.0.0-beta)，验证 `AUD-001`）：
+  - 完成内核/DTBO 离线反汇编与实机验证：确认 `ssusb@a600000` 无 `vbus_dwc3-supply`，物理 5V VBUS（`PM8150B` `reg 0x1140`）完全由 `usbpd` 控制；`boost_current=0` 仅为只读开关频率遥测（`reg 0x1150`），实际 OTG 限流 `reg 0x1152` 已为 3.0 A 硬件上限；明确禁止在 OTG 升压态写入 `vbus_disable`（GPIO 74）。
+  - 发布可选高阶实验模块 `elish_otg_hdd_recover-v1.0.0-beta.zip`：通过 KernelSU Action 按钮手动单次触发 `typec/port0/port_type`（~1.2 s 物理断电并自动恢复 `[dual]`）配合临时 `power/control=on`（`trap` 无条件还原 `auto`），内置 6 道安全护栏、零后台轮询、零待机损耗。
+- **红线安全审计与文档重构**：
+  - 新增 [`docs/REDLINE_AUDIT_REPORT.md`](./docs/REDLINE_AUDIT_REPORT.md)、[`docs/DEBUGGING.md`](./docs/DEBUGGING.md) 与结构化 GitHub Issue 表单；
+  - 重新梳理 `README.md` 下载直达表与 Releases 导航，避免不同标签间跳转迷路。
 
 ## [v1.0.0] — 2026-12-23
 
