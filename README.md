@@ -35,12 +35,15 @@
   > 国内分流感谢酷安用户 **雾雨落残樱**（UID：`1667863`）和**杀戮碎岛つ** (UID:`1314189`)补链 🙏
 
 ### 2. 独立 KernelSU 模块 ＋ 通用取证工具 ＋ 校验清单
-请直接前往 [**Releases (v1.0.0)**](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/latest) 下载：
+请直接前往 [**Releases**](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/latest) 下载，并对照 [`SHA256SUMS.txt`](./SHA256SUMS.txt) 校验：
 - `elish_multiapp_volume.zip` (`v1.3.0`)
 - `elish_power_ab.zip` (`v1.0.0`)
 - `elish_pogo_usb.zip` (`v1.0.0-beta`)
-- `elish_diag_collector.zip`（跨电脑通用一键日志取证工具）
-- [`SHA256SUMS.txt`](./SHA256SUMS.txt) ｜ [`BUILD_VERIFY_REPORT.md`](./BUILD_VERIFY_REPORT.md)
+- `elish_otg_hdd_recover-v1.0.0-beta.zip`（可选高阶实验模块：KernelSU Action 一键手动单次 VBUS 断电重连假死 2.5 寸机械硬盘，6 道安全护栏、零后台轮询，见 Pre-release `otg-recover-v1.0.0-beta`）
+- **诊断取证工具（推荐，均内置自动 PII 脱敏以规避 `AUD-005` 隐私泄露）**：
+  - Windows 端：`elish_diag_collector-v1.2.0.zip`（支持双击交互式 Root 选择、`pstore` + `dropbox` 崩溃黑匣子与默认开启的 PII 自动脱敏；旧版 `v1.0.0` `elish_diag_collector.zip` 无自动脱敏，上传 Issue 前不建议再直接使用）
+  - 平板本机只读脚本：[`tools/collect_elish_diag.sh`](./tools/collect_elish_diag.sh)（单文件 POSIX `sh`，零系统写入，自动屏蔽序列号、MAC、IMEI/ICCID 与主机路径）
+- [`SHA256SUMS.txt`](./SHA256SUMS.txt) ｜ [`BUILD_VERIFY_REPORT.md`](./BUILD_VERIFY_REPORT.md) ｜ [`docs/REDLINE_AUDIT_REPORT.md`](./docs/REDLINE_AUDIT_REPORT.md)
 
 ---
 
@@ -74,10 +77,12 @@
 ---
 ## 已知问题、硬件限制与避坑提醒（Known Issues）
 
-- **2.5 寸移动机械硬盘 OTG 热插拔（部分盘盒受影响）**
+- **2.5 寸移动机械硬盘 OTG 热插拔（部分盘盒受影响 — `AUD-001` 根因已定位）**
   - **现象**：普通 U 盘热插拔正常；部分 2.5 寸机械硬盘开机前插着可识别，运行时热插拔出现指示灯常亮、盘片不转且无枚举。
-  - **已确认证据（2026-12-25）**：本机 4.19.325 内核无 `/sys/class/usb_role/` 节点；Type-C OTG 走 `a600000.ssusb`（`usb3`/`usb4`），另一套 `a800000.ssusb`（`usb1`/`usb2`）为常驻内部总线。失败现场稳态读数 `voltage_now` 约 `4.99V`（`4992816` µV），未见 `pm8150b` OCP 锁死关断日志，但 `a600000.ssusb` 默认 `autosuspend_delay_ms=1000`（约 `1.1s` 退回 `DWC3 in low power mode`）；定向 `authorized` 复位仅偶发恢复一次，叠加 `power/control=on` 及 `mode` 复位仍无法拉起已疑带电假死的盘盒（仍不排除冷启动瞬间压降）。
-  - **建议方案**：连接机械硬盘时使用**带 PD 外接供电的 Type-C 扩展坞**。完整实验记录见本仓库 OTG Issue。
+  - **已验证根因与实测结论（2026-12-26）**：内核/DTBO 反汇编与实机验证表明，`ssusb@a600000`（`usb3`/`usb4`）无 `vbus_dwc3-supply`，物理 5V VBUS（`PM8150B` `reg 0x1140`）完全归 `usbpd`（`qcom,usb-pdphy@1700`）管理，因此 `authorized` / `mode` / `xhci` 复位均无法对已假死的盘盒断电重启；`boost_current=0` 仅为只读开关频率遥测（`reg 0x1150`），实际 OTG 限流 `reg 0x1152` 已为 3.0 A 硬件上限；**严禁在 OTG 升压开启时写入 `vbus_disable`（GPIO 74）**。实机验证单次手动 `echo sink > /sys/class/typec/port0/port_type`（约 1.2 秒物理断电并自动恢复 `[dual]`）配合临时 `a600000.ssusb/power/control=on`（枚举后立即恢复 `auto`，零后台轮询）可唤醒硬盘起转读写（过程中 `usbpd0: err(-11) starting host` 属非致命时序竞态）。
+  - **建议方案**：高频日常连接 2.5 寸机械硬盘仍强烈建议使用**带 PD 外接供电的 Type-C 扩展坞**；高阶用户如需临时单次抢救，可选装独立 Pre-release 模块 `elish_otg_hdd_recover-v1.0.0-beta.zip`（通过 KernelSU Action 按钮手动单次触发，内置 6 道安全护栏、零后台轮询）。完整技术证据见 [`docs/REDLINE_AUDIT_REPORT.md`](./docs/REDLINE_AUDIT_REPORT.md)（`AUD-001`）。
+- **`elish_pogo_usb` (`v1.0.0-beta`) 测试风险提醒**
+  - 该模块仅面向原装磁吸键盘用户单独测试，主包保持原版 `elish.xml` 零改动。社区 Beta 反馈显示部分环境下存在**偶发重启或息屏/插拔后键盘断连重连异常**风险；如遇重启或断连，请使用 [`tools/collect_elish_diag.sh`](./tools/collect_elish_diag.sh) 或 Windows 端 `elish_diag_collector-v1.2.0.zip`（含 `pstore` + `dropbox` 崩溃黑匣子与自动脱敏，修复 `AUD-005`）采集日志并提交 Issue，日常无需键盘时建议在 KernelSU 中卸载该模块以恢复默认省电态。
 - **严禁更新 KernelSU 内核**
   - `elish` 为非 GKI `4.19.325` 内核且依赖 `pm_keep_c29.ko`，请保持 **KernelSU v3.3.1**，不要在管理器内点击“更新内核”或跨大版本覆盖管理器。
 - **谨慎混装第三方 OTG / 电源模块**
@@ -183,6 +188,8 @@ su -c "sh /data/adb/modules/elish_power_ab/toggle_pogo.sh deep-off"
   - **Event-driven SoundField restore** without background polling.
   - **Deep sleep (`mem_sleep_default=deep`) & Pogo daemon disabled by default** (`~27.8 mAh/h` vs. `~52.7 mAh/h`, ~47% lower standby drain; `vendor_a` and `pm_keep_c29.ko` kept untouched).
   - **Pogo USB bus fix (Beta module)**: `elish_pogo_usb.zip` for users with the original magnetic keyboard.
-- **Known Issue**: 2.5" mechanical HDDs over OTG enumerate when connected at boot, not on runtime hot-plug (standard USB flash drives work fine). `dmesg` shows `pm8150b_charger`, `msm-dwc3`, and `xhci` come up normally (`[host] device` / `[source] sink`), with no `over-current` errors logged, yet no USB device enumerates within ~1.87s and the drive spins down shortly after plug-in (persists with `a600000.ssusb/power/control=on`). A **powered PD Type-C hub** is recommended as a workaround.
-- **Downloads**: Check [Releases (v1.0.0)](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/latest) for standalone KernelSU modules, `elish_diag_collector.zip`, and `SHA256SUMS.txt`. Full flashing package links are listed in the Chinese download section above.
+- **Known Issues & Beta Warnings**:
+  - **2.5" mechanical HDD OTG hot-plug (`AUD-001` verified)**: `ssusb@a600000` has no `vbus_dwc3-supply`; physical 5V VBUS (`PM8150B` `reg 0x1140`) is owned by `usbpd` (`qcom,usb-pdphy@1700`), `boost_current=0` is read-only `reg 0x1150` telemetry (`reg 0x1152` is already at 3.0 A hardware max), and `vbus_disable` (GPIO 74) is strictly forbidden during OTG boost. Live testing verified that a manual one-shot `echo sink > /sys/class/typec/port0/port_type` (~1.2 s VBUS cut, auto-restoring `[dual]`) paired with temporary `a600000.ssusb/power/control=on` (restored to `auto` immediately after enumeration) recovers HDD spin-up and R/W (zero background daemon/poller). A **powered PD Type-C hub** remains recommended for heavy daily HDD use.
+  - **`elish_pogo_usb` Beta warning**: Isolated from the main ROM; beta testing indicates potential reboot/reconnect instability on some units. Please capture redacted crash/black-box logs with `tools/collect_elish_diag.sh` or `elish_diag_collector-v1.2.0.zip` (default-ON PII redaction, resolving `AUD-005`).
+- **Downloads**: Check [Releases](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/latest) for standalone KernelSU modules, `elish_diag_collector-v1.2.0.zip` (recommended over `v1.0.0` for built-in PII redaction), `tools/collect_elish_diag.sh`, and `SHA256SUMS.txt`. Full flashing package links are listed in the Chinese download section above.
 - **Disclaimer**: Unlocking the bootloader wipes data and carries inherent risk. Verify `SHA256SUMS.txt`, keep an official Fastboot ROM ready for rollback, and **do not update the kernel inside KernelSU Manager** (`4.19` non-GKI). Feedback and logs are welcome via [Issues](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/issues).
