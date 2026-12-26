@@ -4,11 +4,11 @@
 ![Android](https://img.shields.io/badge/Android-17%20(HyperOS%204%20D09)-blue)
 ![Kernel](https://img.shields.io/badge/Kernel-4.19.325-informational)
 ![ROM](https://img.shields.io/badge/ROM%20Pack-v1.0.0-brightgreen)
-![Latest Tool](https://img.shields.io/github/v/release/shuo12138666/elish-hyperos4-d09-fixes?label=Latest%20Release)
+![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.2.1-blue)
 ![Root](https://img.shields.io/badge/Root-KernelSU%20v3.3.1-success)
 
 - **整合修复作者**：大硕鼠（大硕鼠12138）
-- **完整线刷包版本**：`v1.0.0`（2026-12-23）｜**独立模块与取证工具更新**：`2026-12-26`
+- **完整线刷包版本**：`v1.0.0`（2026-12-23）｜**独立模块与取证工具更新**：`2026-12-27`
 - **适配机型**：Xiaomi Pad 5 Pro Wi-Fi（代号 `elish`，型号 `M2105K81AC`）
 - **上游基底**：酷安原移植包 `elish OS4.0.6.13.XLZCNXM.D09 node9`（2026-12-19 音效双清可用版，Android 17 / SDK 37，内核 `4.19.325-perf-gc22fd1a13cba`）
 - **酷安原帖**：[点击访问](https://www.coolapk.com/feed/75758496?s=NTZmMTBiY2MxNzk1ZDdmZzZiMmM4NWUwega1675)
@@ -41,8 +41,8 @@
 
 | 文件 / 工具 | 版本 | 适用人群与用途 | 直达下载 |
 | :--- | :--- | :--- | :--- |
-| `elish_multiapp_volume.zip` | `v1.3.0` | 修复多应用音量弹窗、纵向滑块与 SoundField 自动恢复 | [前往 v1.0.0 主套件](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0) |
-| `elish_power_ab.zip` | `v1.0.0` | 开启 `deep` 深度休眠（约降耗 47%）并默认停用 Pogo 守护 | [前往 v1.0.0 主套件](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0) |
+| `elish_multiapp_volume-v1.3.1.zip` | `v1.3.1` ⭐ | 修复多应用音量弹窗、纵向滑块与 SoundField 自动恢复（关闭 `AUD-003`：授权前严格 SHA-256 核验） | [直接下载 v1.3.1](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.1/elish_multiapp_volume-v1.3.1.zip) |
+| `elish_power_ab-v1.0.1.zip` | `v1.0.1` ⭐ | 开启 `deep` 深度休眠（约降耗 47%）并默认停用 Pogo 守护（含 `boot-completed.sh` + `pm_keep_guard.sh` 实机验收版） | [直接下载 v1.0.1](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.1/elish_power_ab-v1.0.1.zip) |
 | `elish_pogo_usb.zip` | `v1.0.0-beta` | **仅限原装磁吸键盘用户**（Beta 征集实测，见下方风险提醒） | [前往 v1.0.0 主套件](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0) |
 | `elish_otg_hdd_recover-v1.0.0-beta.zip` | `v1.0.0-beta` | **高阶可选**：2.5 寸机械硬盘热插拔假死一键单次 VBUS 救援 | [前往 Pre-release](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/otg-recover-v1.0.0-beta) |
 | `elish_diag_collector-v1.2.0.zip` | `v1.2.0` ⭐ | **反馈 Bug 必用**：Windows 双击交互式一键取证（含崩溃黑匣子 + 自动 PII 脱敏） | [前往 v1.2.0 最新版](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.0) |
@@ -58,10 +58,10 @@
 
 | 修复与优化项 | 当前状态 | 完整线刷包默认行为 | 独立 KernelSU 模块 |
 | :--- | :--- | :--- | :--- |
-| ① 多应用音量控制 ＋ 纵向滑块修复 | ✅ 已实机验收 | 内置 `MiSound.apk v1.3.0` ＋ 免 Root 首次悬浮窗自动授权 | `elish_multiapp_volume.zip` (`v1.3.0`) |
-| ② SoundField 魔改音效自动恢复 | ✅ 已实机验收 | 事件驱动自动恢复 ＋ 开机定向广播唤起，无后台轮询 | `elish_multiapp_volume.zip` (`v1.3.0`) |
-| ③ 息屏待机深度休眠（`deep`） | ✅ 已实机验证 | 四枚 `boot*.img` 原位固化 `mem_sleep_default=deep` | `elish_power_ab.zip` (`v1.0.0`) |
-| ④ `pogo_kb_daemon` 默认省电关闭 | ✅ 已实机验证 | 默认 `persist.elish.pogo_kb.enable=0` 停用，保留属性开关 | `elish_power_ab.zip` (`v1.0.0`) |
+| ① 多应用音量控制 ＋ 纵向滑块修复 | ✅ 已实机验收 | 内置 `MiSound.apk v1.3.0` ＋ 免 Root 首次悬浮窗自动授权 | `elish_multiapp_volume-v1.3.1.zip` (`v1.3.1`) |
+| ② SoundField 魔改音效自动恢复 | ✅ 已实机验收 | 事件驱动自动恢复 ＋ 开机定向广播唤起，无后台轮询 | `elish_multiapp_volume-v1.3.1.zip` (`v1.3.1`) |
+| ③ 息屏待机深度休眠（`deep`） | ✅ 已实机验证 | 四枚 `boot*.img` 原位固化 `mem_sleep_default=deep` | `elish_power_ab-v1.0.1.zip` (`v1.0.1`) |
+| ④ `pogo_kb_daemon` 默认省电关闭 | ✅ 已实机验证 | 默认 `persist.elish.pogo_kb.enable=0` 停用，保留属性开关 | `elish_power_ab-v1.0.1.zip` (`v1.0.1`) |
 | ⑤ 原装磁吸键盘（Pogo）USB 总线修复 | 🧪 Beta 征集实测 | 主包保持原版 `elish.xml` 零改动，避免误伤普通用户 | `elish_pogo_usb.zip` (`v1.0.0-beta`) |
 | ⑥ 2.5 寸机械硬盘 OTG 假死单次救援 | 🧪 高阶 Beta | 主包不内置（日常建议带 PD 供电扩展坞） | `elish_otg_hdd_recover-v1.0.0-beta.zip` |
 | ⑦ 防随机重启模块 (`pm_keep_c29.ko`) | 🔒 绝对保留 | 零修改，整个 `vendor_a` 分区保持逐字节原始哈希 | 严禁卸载/替换，切换 `deep` 前强制核验已加载 |
@@ -166,14 +166,15 @@ su -c "sh /data/adb/modules/elish_power_ab/toggle_pogo.sh deep-off"
 
 **Xiaomi Pad 5 Pro Wi-Fi (`elish` / `M2105K81AC`) — HyperOS 4 (D09) Fixes & KernelSU Module Suite**
 
-- **Full ROM Pack**: `v1.0.0` (2026-12-23) ｜ **Latest Modules & Tools Update**: `2026-12-26`
+- **Full ROM Pack**: `v1.0.0` (2026-12-23) ｜ **Latest Modules & Tools Update**: `2026-12-27` (`v1.2.1`)
 - **Base ROM**: Coolapk community port `elish OS4.0.6.13.XLZCNXM.D09 node9` (Android 17 / SDK 37, Kernel `4.19.325-perf-gc22fd1a13cba`)
 - **Key Fixes**:
-  - **Multi-app volume & vertical slider fix** (`MiSound.apk v1.3.0`, `TYPE_APPLICATION_OVERLAY` fallback, one-shot non-root overlay grant) + **event-driven SoundField restore** (zero polling).
-  - **Deep sleep (`mem_sleep_default=deep`) & Pogo daemon disabled by default** (`~27.8 mAh/h` vs. `~52.7 mAh/h`, ~47% lower standby drain; `vendor_a` and `pm_keep_c29.ko` untouched).
+  - **Multi-app volume & vertical slider fix** (`MiSound.apk`, `TYPE_APPLICATION_OVERLAY` fallback, one-shot overlay grant with strict pre-grant SHA-256 verification in `elish_multiapp_volume-v1.3.1.zip`, closing `AUD-003`) + **event-driven SoundField restore** (zero polling).
+  - **Deep sleep (`mem_sleep_default=deep`) & Pogo daemon disabled by default** (`~27.8 mAh/h` vs. `~52.7 mAh/h`, ~47% lower standby drain; `vendor_a` and `pm_keep_c29.ko` untouched; device-verified `elish_power_ab-v1.0.1.zip`).
   - **Pogo USB bus fix (Beta)**: [`elish_pogo_usb.zip`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0) (isolated from main ROM; report reboots/disconnects via Issues).
   - **2.5" HDD OTG hot-plug rescue (Experimental Beta, `AUD-001` verified)**: [`elish_otg_hdd_recover-v1.0.0-beta.zip`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/otg-recover-v1.0.0-beta) — manual one-shot KernelSU Action button that triggers a ~1.2 s physical VBUS cut via `/sys/class/typec/port0/port_type` (`sink`, auto-restoring `[dual]`) with 6 safety gates and zero background polling. A **powered PD Type-C hub** remains recommended for daily HDD use.
 - **Diagnostics & Downloads**:
-  - Core KernelSU modules: [Release `v1.0.0`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0)
+  - Updated core KernelSU modules (`v1.2.1`): [Release `v1.2.1`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.1) (`elish_multiapp_volume-v1.3.1.zip`, `elish_power_ab-v1.0.1.zip`)
+  - Baseline `v1.0.0` suite (`elish_pogo_usb.zip`): [Release `v1.0.0`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0)
   - Recommended Windows diagnostic collector (interactive double-click, crash black-box + default-ON PII redaction): [Release `v1.2.0`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.0) (or on-device [`tools/collect_elish_diag.sh`](./tools/collect_elish_diag.sh))
   - Verify hashes against [`SHA256SUMS.txt`](./SHA256SUMS.txt). **Never update the kernel inside KernelSU Manager** (`4.19` non-GKI). Feedback is welcome via [Issues](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/issues).

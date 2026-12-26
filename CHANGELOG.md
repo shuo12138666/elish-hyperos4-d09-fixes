@@ -2,6 +2,18 @@
 
 本项目遵循语义化版本号记录变更；完整线刷整合包仅在攒够经实机验证的修复时重打包发布，小改动与诊断工具优先通过文档、独立 KernelSU 模块或工具包迭代。
 
+## [v1.2.1] — 2026-12-27
+
+### Added & Fixed
+- **`elish_power_ab` 升级至 `v1.0.1`（实机验收版）**：
+  - 集成 `boot-completed.sh` 与 `pm_keep_guard.sh` 守卫逻辑，保持 `vendor_a` 与 `pm_keep_c29.ko` 零改动，实机验证 `mem_sleep=s2idle [deep]` 与默认停用 `pogo_kb_daemon` 稳定运行。
+- **`elish_multiapp_volume` 升级至 `v1.3.1`（关闭 `AUD-003`）**：
+  - `MiSound.apk` 保持逐字节不变（`20,519,781` B，SHA-256 `b0a4b29e7c29df5d525a744ec340cf266be5dc87bf9ed72f73db7ce21d9f3341`）；
+  - `service.sh` 在执行一次性 `appops set` 授权前新增严格 SHA-256 核验（支持 `sha256sum` / `toybox sha256sum` / `busybox sha256sum`），工具缺失、文件不可读或哈希不匹配时均 fail-closed 跳过且不写入成功标记，同时保留对用户显式 `deny`/`ignore` 的绝对尊重；
+  - 修正模块 `README.md` 文档偏差（明确为单次带门禁授权，而非“最多重试 5 次”）。
+- **Task 4 全分区审计与实机只读探针复核**：
+  - 在 [`docs/REDLINE_AUDIT_REPORT.md`](./docs/REDLINE_AUDIT_REPORT.md) 中关闭 `AUD-003` 并补充 Task 4 实机复核结论：确认 `xiaomi_keyboard_conn_status=0`、`a800000.ssusb` 处于 `power/control=auto` / `runtime_status=suspended`、无残留 `ampguard`/`pogo_kb`/`kb_supervisor` 进程、`mem_sleep=s2idle [deep]` 且蓝牙音频听感正常，`kb_supervisor` 与 `MiSound` 全局 DAP 降级为 **Monitor**，保持 `vendor_a`、`pm_keep_c29.ko` 与 `MiSound.apk` Smali 零改动。
+
 ## [2026-12-26] — 工具升级、红线审计与 OTG 机械硬盘救援 Beta
 
 ### Added & Fixed
