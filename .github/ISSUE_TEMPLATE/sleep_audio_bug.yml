@@ -1,0 +1,113 @@
+name: 待机休眠 / 音效音量 / OTG 故障反馈
+description: 反馈深睡待机（deep / pm_keep）、多应用音量（MiSound）、SoundField 音效或 2.5" 机械硬盘 OTG 等问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > 请先查阅 [README 已知问题与刷机提醒](https://github.com/shuo12138666/elish-hyperos4-d09-fixes#readme) 并核对 [`SHA256SUMS.txt`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/blob/main/SHA256SUMS.txt)。为便于圣诞假期后集中定位，请务必附上只读诊断日志。
+
+  - type: dropdown
+    id: issue_category
+    attributes:
+      label: 问题分类（Issue Category）
+      options:
+        - "待机掉电偏高 / 无法进入 deep 深睡（Standby Drain / Deep Sleep）"
+        - "息屏重启 / 随机重启（Sleep Reboot / pm_keep_c29.ko）"
+        - "多应用音量浮窗 / 纵向滑块异常（Multi-App Volume / MiSound）"
+        - "SoundField 魔改音效未自动恢复 / 音频异常（SoundField / Audio）"
+        - "2.5 寸机械硬盘 / Type-C OTG 外设对照测试（OTG / USB Host）"
+        - "其他系统或模块问题（Other）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rom_install_mode
+    attributes:
+      label: 系统环境与安装方式（ROM / Install Mode）
+      options:
+        - "完整整合线刷包 v1.0.0（免 Root / 内置修复）"
+        - "完整整合线刷包 v1.0.0 + KernelSU（boot_ksu_v331.img）"
+        - "原版 D09 移植包 + 独立 KernelSU 模块"
+        - "其他（请在下方说明）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: boot_image
+    attributes:
+      label: 刷入的 Boot 类型（Boot Image）
+      options:
+        - "boot.img"
+        - "boot_normal.img"
+        - "boot_skyward.img"
+        - "boot_ksu_v331.img"
+        - "原版 D09 未修改 boot / 其他"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: active_modules
+    attributes:
+      label: 当前已启用的模块（Active KernelSU Modules）
+      description: 如有安装独立模块或第三方模块请勾选
+      options:
+        - label: "elish_multiapp_volume.zip (v1.3.0)"
+        - label: "elish_power_ab.zip (v1.0.0)"
+        - label: "elish_pogo_usb.zip (v1.0.0-beta)"
+        - label: "其他第三方 KernelSU / Zygisk / LSPosed 模块（请在下方列出）"
+
+  - type: textarea
+    id: repro_and_symptoms
+    attributes:
+      label: 现象与复现步骤（Symptoms & Steps to Reproduce）
+      description: |
+        请尽量提供量化数据：
+        - **待机/休眠类**：息屏起止时间、电量/charge_counter 变化、是否开 Wi-Fi/蓝牙、是否发生重启；
+        - **多应用音量/音效类**：触发应用名、是否弹出浮窗、滑块是否可拖、冷启动直接播歌是否生效；
+        - **OTG 硬盘类**：硬盘盒主控/容量、插着重启 vs 热插拔表现、外接 PD 供电扩展坞对比结果。
+      placeholder: "1. 刷入方式与前提条件...\n2. 具体操作步骤...\n3. 观察到的异常表现与量化数据..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried_workarounds
+    attributes:
+      label: 已尝试的排查或对照测试（Checks / Workarounds Tried）
+      description: 可选：例如 `toggle_pogo.sh status` 输出、禁用第三方模块后的对比、或使用带 PD 供电扩展坞的对照结果
+      placeholder: "（可选）填写你已尝试的排查与对比结果"
+
+  - type: markdown
+    attributes:
+      value: |
+        ### 必附只读诊断日志（任选其一，推荐方式 A）
+        - **方式 A（推荐 · 机内自动脱敏脚本 [`tools/collect_elish_diag.sh`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/blob/main/tools/collect_elish_diag.sh)）**：
+          - 将 `collect_elish_diag.sh` 拷贝到平板 `/sdcard/Download/` 后执行：
+            - **Root 完整采集（推荐，含 `dmesg` / `pm_keep` / `wakeup_sources` / 模块日志）**：
+              `su -c "sh /sdcard/Download/collect_elish_diag.sh"`
+            - **无 Root 基础采集**：
+              `sh /sdcard/Download/collect_elish_diag.sh`
+          - 报告默认保存在 `/sdcard/Download/elish_diag_YYYYMMDD_HHMMSS.txt`；脚本 **100% 只读** 并对每一行执行 **自动 PII 脱敏**（序列号、MAC、IMEI/ICCID、主机路径/用户名、邮箱、Wi-Fi SSID/IP）。
+        - **方式 B（Windows 电脑端 `elish_diag_collector.zip`）**：
+          - 连接电脑双击 `collect_elish_diag.bat`，将生成的 `elish_logs_YYYYMMDD_HHMMSS.zip` 拖拽到下方上传（若粘贴 `SUMMARY.txt`，建议手动遮盖序列号与本机目录路径）。
+
+  - type: textarea
+    id: diagnostic_logs
+    attributes:
+      label: 诊断报告附件与关键摘录（Diagnostic Report & Excerpt）
+      description: 请将 `elish_diag_YYYYMMDD_HHMMSS.txt` 或 `elish_logs_YYYYMMDD_HHMMSS.zip` 拖拽到此处，并粘贴关键行（如 `mem_sleep`、`pm_keep`、`MiSound.apk` 哈希、`SYSTEM_ALERT_WINDOW` 状态）
+      placeholder: "在此拖拽上传诊断报告，并粘贴关键段落"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: preflight_checks
+    attributes:
+      label: 提交前确认（Pre-flight Confirmation）
+      options:
+        - label: "已核对下载包 SHA256SUMS.txt，且未在 KernelSU Manager 内点击「更新内核」"
+          required: true
+        - label: "已使用 tools/collect_elish_diag.sh 自动脱敏，或已手动移除个人敏感信息"
+          required: true
