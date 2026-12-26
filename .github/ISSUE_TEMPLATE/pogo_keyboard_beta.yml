@@ -1,0 +1,124 @@
+name: 原装磁吸键盘（Pogo）Beta 实机测试反馈
+description: 反馈小米平板 5 Pro (elish) 澎湃 OS 4 大硕鼠整合版或 elish_pogo_usb 模块的原装磁吸键盘测试结果与诊断日志
+title: "[Pogo 键盘测试] "
+labels:
+  - pogo-keyboard
+  - help-wanted
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > 感谢参与原装磁吸键盘（Pogo）测试！由于作者手头暂无原装磁吸键盘，需要真实硬件的 `elish.xml`、`a600000.ssusb` / xHCI、`dumpsys input`、`dmesg` 与 `logcat` 证据，来确认 USB 总线切换与内核驱动状态。
+
+  - type: dropdown
+    id: rom_version
+    attributes:
+      label: 系统版本与刷入方式（ROM / Install Mode）
+      description: 请选择当前系统基底与安装方式
+      options:
+        - "elish OS4.0.6.13.XLZCNXM.D09 大硕鼠整合版 v1.0.0（完整线刷包）"
+        - "原版 D09 移植包 + 独立 KernelSU 模块"
+        - "其他版本（请在详细描述中注明）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: boot_type
+    attributes:
+      label: 刷入的 Boot 类型（Boot Image）
+      description: 请选择当前刷入的 boot 镜像类型
+      options:
+        - "boot.img"
+        - "boot_normal.img"
+        - "boot_skyward.img"
+        - "boot_ksu_v331.img"
+        - "原版 D09 未修改 boot / 其他"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pogo_usb_module
+    attributes:
+      label: 是否安装了 `elish_pogo_usb.zip` (v1.0.0-beta)
+      options:
+        - "是（已安装并启用）"
+        - "否（未安装或已禁用）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: power_ab_module
+    attributes:
+      label: 是否同时安装了 `elish_power_ab.zip`
+      options:
+        - "是（与 elish_pogo_usb 共存）"
+        - "否"
+    validations:
+      required: true
+
+  - type: input
+    id: keyboard_model
+    attributes:
+      label: 键盘型号（Keyboard Model）
+      description: 请注明键盘型号（默认填写原装触点磁吸键盘；若为其他型号请改写）
+      placeholder: "小米原装触点磁吸键盘（双面保护壳键盘）/ 其他型号（请注明）"
+      value: "小米原装触点磁吸键盘（双面保护壳键盘）"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: observed_checks
+    attributes:
+      label: 实测现象勾选（Observed Behavior）
+      description: 请勾选吸合键盘后真实观察到的正常项（未勾选表示异常或未测）
+      options:
+        - label: "系统「设置 → 更多连接 / 键盘」中出现小米实体键盘入口"
+        - label: "能正常打字输入（字母 / 数字 / 回车 / 退格）"
+        - label: "大写锁定 / 功能键 / 快捷键（含触控板/横竖屏如适用）正常"
+        - label: "拔下键盘再重新吸上后，能自动重连"
+        - label: "息屏 5 分钟后亮屏，键盘仍能继续输入"
+        - label: "插上键盘时待机掉电明显升高（如观察到请勾选并在下方注明功耗/时长）"
+
+  - type: textarea
+    id: detailed_symptoms
+    attributes:
+      label: 详细现象描述（Detailed Description）
+      description: 请补充实际现象、是否需要重启或重新吸合、测试时 Type-C 是否同时连接充电器或 OTG 外设等
+      placeholder: "例如：首次吸合无反应，重启后可识别；或插着充电器吸合键盘后按键失灵……"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ### 必附取证日志（关键！）
+        请在**吸合磁吸键盘并尝试敲击几个按键后 1 分钟内**采集日志，以下两种只读方式任选其一（推荐方式 A）：
+
+        - **方式 A（推荐 · 机内自动脱敏脚本 [`tools/collect_elish_diag.sh`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/blob/main/tools/collect_elish_diag.sh)）**：
+          - 将 `collect_elish_diag.sh` 放到平板 `/sdcard/Download/` 后，在终端或 `adb shell` 中执行：
+            - **Root 完整采集（推荐，含 `dmesg` / 模块日志 / USB 节点）**：
+              `su -c "sh /sdcard/Download/collect_elish_diag.sh"`
+            - **无 Root 基础采集**：
+              `sh /sdcard/Download/collect_elish_diag.sh`
+          - 脚本默认输出 `/sdcard/Download/elish_diag_YYYYMMDD_HHMMSS.txt`；全程 **100% 只读采集** 且内置 **自动 PII 脱敏**（自动屏蔽序列号、MAC、IMEI/ICCID、主机路径/用户名、邮箱与 Wi-Fi SSID/IP）。
+        - **方式 B（Windows 电脑端 `elish_diag_collector.zip`）**：
+          - 连接电脑双击运行 `collect_elish_diag.bat`，将生成的 `elish_logs_YYYYMMDD_HHMMSS.zip` 直接拖拽到下方文本框上传，并贴出 `SUMMARY.txt` 前 25 行（粘贴时建议手动遮盖序列号与本机目录路径）。
+
+  - type: textarea
+    id: diag_attachments_and_summary
+    attributes:
+      label: 诊断报告附件与关键输出（Diagnostic Report / SUMMARY.txt）
+      description: 请将 `elish_diag_YYYYMMDD_HHMMSS.txt` 或 `elish_logs_YYYYMMDD_HHMMSS.zip` 拖拽到此处，并粘贴 `support_usb_keyboard`、`elish_pogo_usb` 状态或 `SUMMARY.txt` 前 25 行
+      placeholder: "在此拖拽上传诊断文件，并粘贴关键行（如 Status、support_iic_keyboard / support_usb_keyboard、a600000.ssusb 与 VID/PID 状态）"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_and_integrity_confirm
+    attributes:
+      label: 提交前确认（Pre-flight Confirmation）
+      options:
+        - label: "已核对模块/镜像 SHA256SUMS.txt，且未在 KernelSU Manager 内点击「更新内核」"
+          required: true
+        - label: "已使用 tools/collect_elish_diag.sh 自动脱敏，或已检查附件不含个人敏感信息"
+          required: true

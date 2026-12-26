@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📘 刷机说明、已知问题与回退指南（README）
+    url: https://github.com/shuo12138666/elish-hyperos4-d09-fixes#readme
+    about: 提交前请先查看已知问题（含 2.5" 机械硬盘 OTG 限制）、KernelSU 警告与回退说明
+  - name: 📦 Releases 下载与 SHA256 校验清单
+    url: https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/latest
+    about: 下载独立 KernelSU 模块、Windows 端 elish_diag_collector.zip 与 SHA256SUMS.txt
+  - name: 💬 酷安原移植包发布帖
+    url: https://www.coolapk.com/feed/75758496?s=NTZmMTBiY2MxNzk1ZDdmZzZiMmM4NWUwega1675
+    about: 查看上游 elish HyperOS 4 (D09) 原移植包说明与社区讨论
