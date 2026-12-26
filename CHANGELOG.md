@@ -2,6 +2,13 @@
 
 本项目遵循语义化版本号记录变更；完整线刷整合包仅在攒够经实机验证的修复时重打包发布，小改动与诊断工具优先通过文档、独立 KernelSU 模块或工具包迭代。
 
+## [v1.2.2] — 2026-12-27
+
+- 新增经实机验证的 `boot_ksu_v332_d09.img`。v1.0 用户只需更新当前槽 boot、安装官方 Manager v3.3.2 并打开一次更新 `ksud`，再重启。4.19 非 GKI 严禁在管理器内点击“更新内核”。
+- 网盘整包 v1.1 随附 Manager v3.3.2。**Option A 文件名说明**：原版 `elish刷机工具.exe` 固定读取 `资料与清单/images/boot_ksu_v331.img`，界面仍显示 v3.3.1。v1.1 包内这个文件与独立下载的 `boot_ksu_v332_d09.img` 逐字节一致，实际为 **D09 KernelSU v3.3.2 LKM**。请勿改名。默认 `boot.img` 保持不变。
+- 同步多应用音量 v1.3.1、电源 v1.0.1、OTG v1.0.0-beta、Pogo USB Beta 和取证工具 v1.2.0。见 [校验清单](./SHA256SUMS.txt) 与 [整包验收报告](./docs/BUILD_VERIFY_REPORT_v1.1.md)。
+- KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://github.com/justistab3-bot/elish-ksu-v331-lkm/releases/tag/v3.3.2-elish-4.19.325)（`v3.3.2-elish-4.19.325`）。
+
 ## [v1.2.1] — 2026-12-27
 
 ### Added & Fixed

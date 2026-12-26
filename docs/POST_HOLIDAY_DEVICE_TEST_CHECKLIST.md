@@ -16,9 +16,9 @@
 ## Test Session Metadata
 
 - **Tester / Date**: `_______________________` / `2026-__-__`
-- **Build Under Test**: `[ ] Full Flash ROM v1.0` | `[ ] Upstream D09 + Standalone KSU Modules`
-- **Boot Image Flashed**: `[ ] boot.img` | `[ ] boot_normal.img` | `[ ] boot_skyward.img` | `[ ] boot_ksu_v331.img`
-- **KernelSU Manager Version** (if rooted): `___________` (expected `v3.3.1` for `boot_ksu_v331.img`)
+- **Build Under Test**: `[ ] Full Flash ROM v1.1` | `[ ] Upstream D09 + Standalone KSU Modules`
+- **Boot Image Flashed**: `[ ] boot.img` | `[ ] boot_normal.img` | `[ ] boot_skyward.img` | `[ ] boot_ksu_v331.img (v1.1) | [ ] boot_ksu_v332_d09.img`
+- **KernelSU Manager Version** (if rooted): `___________` (v1.1 expects `v3.3.2` despite the legacy `boot_ksu_v331.img` name)
 - **Saved Redacted Diagnostic Snapshots**: `elish_diag_*.txt`
 
 ---

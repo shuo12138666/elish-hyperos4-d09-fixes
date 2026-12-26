@@ -3,12 +3,12 @@
 ![Device](https://img.shields.io/badge/Device-Xiaomi%20Pad%205%20Pro%20(elish)-orange)
 ![Android](https://img.shields.io/badge/Android-17%20(HyperOS%204%20D09)-blue)
 ![Kernel](https://img.shields.io/badge/Kernel-4.19.325-informational)
-![ROM](https://img.shields.io/badge/ROM%20Pack-v1.0.0-brightgreen)
-![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.2.1-blue)
-![Root](https://img.shields.io/badge/Root-KernelSU%20v3.3.1-success)
+![ROM](https://img.shields.io/badge/ROM%20Pack-v1.1-brightgreen)
+![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.2.2-blue)
+![Root](https://img.shields.io/badge/Root-KernelSU%20v3.3.2-success)
 
 - **整合修复作者**：大硕鼠（大硕鼠12138）
-- **完整线刷包版本**：`v1.0.0`（2026-12-23）｜**独立模块与取证工具更新**：`2026-12-27`
+- **完整线刷包版本**：`v1.1`（2026-12-27）｜**独立模块与取证工具更新**：`2026-12-27`
 - **适配机型**：Xiaomi Pad 5 Pro Wi-Fi（代号 `elish`，型号 `M2105K81AC`）
 - **上游基底**：酷安原移植包 `elish OS4.0.6.13.XLZCNXM.D09 node9`（2026-12-19 音效双清可用版，Android 17 / SDK 37，内核 `4.19.325-perf-gc22fd1a13cba`）
 - **酷安原帖**：[点击访问](https://www.coolapk.com/feed/75758496?s=NTZmMTBiY2MxNzk1ZDdmZzZiMmM4NWUwega1675)
@@ -17,7 +17,7 @@
 > **刷机风险提示与底线声明（刷前必读）**
 > 1. **解锁 Bootloader（BL）与备份**：刷机需已解锁 BL，操作前请务必备份个人重要数据，并备好 MiFlash 与官方线刷包用于回退。
 > 2. **校验文件完整性**：刷入前请务必对照 [`SHA256SUMS.txt`](./SHA256SUMS.txt) 校验下载包哈希值。
-> 3. **严禁更新 KernelSU 内核**：`elish` 为 `4.19.325` 非 GKI 内核且依赖 `pm_keep_c29.ko`，请保持 **KernelSU v3.3.1**，**严禁在管理器内点击“更新内核”**，否则会导致卡米或丢失 `deep` 配置。
+> 3. **严禁更新 KernelSU 内核**：`elish` 为 `4.19.325` 非 GKI 内核且依赖 `pm_keep_c29.ko`，请使用 **D09 KernelSU v3.3.2 LKM**，**严禁在管理器内点击“更新内核”**，否则会导致卡米或丢失 `deep` 配置。
 > 4. **免责声明**：本仓库仅提供基于社区移植包的修复整合与验证记录，不对因刷机操作导致的变砖、数据丢失或硬件损坏承担责任。
 
 ---
@@ -26,7 +26,17 @@
 
 ### 1. 完整整合线刷包（推荐普通用户：开箱即用，免刷 Root / 模块）
 
-因作者人在海外，上传国内网盘较慢，同时提供海外源与热心机友补链的国内分流：
+完整线刷包 **v1.1** 通过网盘分发，GitHub Release 只提供独立启动镜像、四个模块、取证工具和校验文件。各分流同步时间可能不同，请按文件名和 SHA-256 确认版本。
+
+```text
+0b4d3f607534dd6c9678faf40387223f9d25a4fa84ea79f1bccb12da1be85761  elish_os4_D09_大硕鼠_v1.1_完整线刷包.7z
+```
+
+**Option A 文件名说明**：原版 `elish刷机工具.exe` 固定读取 `资料与清单/images/boot_ksu_v331.img`，界面仍显示 v3.3.1。v1.1 包内这个文件与独立下载的 `boot_ksu_v332_d09.img` 逐字节一致，实际为 **D09 KernelSU v3.3.2 LKM**。请勿改名。默认 `boot.img` 保持不变。
+
+KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://github.com/justistab3-bot/elish-ksu-v331-lkm/releases/tag/v3.3.2-elish-4.19.325)（`v3.3.2-elish-4.19.325`）。
+
+网盘入口（含历史版本）：
 
 - **Google Drive（完整压缩包）**：[点击下载](https://drive.google.com/file/d/1W3J2wTrYMGhXMr15wdkj4uaXgKDsWxnu/view?usp=drive_link)
 - **OneDrive（完整分享目录）**：[点击访问](https://1drv.ms/f/c/374a711d9199b56c/IgDNNO6VDFcSQLr9NdSqCxXdAfG5vckFJuO6I45-4iwxijk?e=S982m6)
@@ -35,22 +45,55 @@
 - **123 网盘（国内分流）**：[点击访问](https://1748563.share.123pan.cn/123pan/rzJ9-rRxkd)（提取码：`Jjne`）
   > 国内分流感谢酷安用户 **雾雨落残樱**（UID：`1667863`）与 **杀戮碎岛つ**（UID：`1314189`）补链 🙏
 
-### 2. 独立 KernelSU 模块 & 取证工具（按需直达）
+### 2. 独立启动镜像、KernelSU 模块 & 取证工具（按需直达）
 
 已刷原版 D09 的机友可直接按需下载对应附件，下载后请对照 [`SHA256SUMS.txt`](./SHA256SUMS.txt) 校验：
 
 | 文件 / 工具 | 版本 | 适用人群与用途 | 直达下载 |
 | :--- | :--- | :--- | :--- |
-| `elish_multiapp_volume-v1.3.1.zip` | `v1.3.1` ⭐ | 修复多应用音量弹窗、纵向滑块与 SoundField 自动恢复（关闭 `AUD-003`：授权前严格 SHA-256 核验） | [直接下载 v1.3.1](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.1/elish_multiapp_volume-v1.3.1.zip) |
-| `elish_power_ab-v1.0.1.zip` | `v1.0.1` ⭐ | 开启 `deep` 深度休眠（约降耗 47%）并默认停用 Pogo 守护（含 `boot-completed.sh` + `pm_keep_guard.sh` 实机验收版） | [直接下载 v1.0.1](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.1/elish_power_ab-v1.0.1.zip) |
-| `elish_pogo_usb.zip` | `v1.0.0-beta` | **仅限原装磁吸键盘用户**（Beta 征集实测，见下方风险提醒） | [前往 v1.0.0 主套件](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0) |
-| `elish_otg_hdd_recover-v1.0.0-beta.zip` | `v1.0.0-beta` | **高阶可选**：2.5 寸机械硬盘热插拔假死一键单次 VBUS 救援 | [前往 Pre-release](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/otg-recover-v1.0.0-beta) |
-| `elish_diag_collector-v1.2.0.zip` | `v1.2.0` ⭐ | **反馈 Bug 必用**：Windows 双击交互式一键取证（含崩溃黑匣子 + 自动 PII 脱敏） | [前往 v1.2.0 最新版](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.0) |
+| `boot_ksu_v332_d09.img` | `v3.3.2 LKM` | D09 v1.0 仅升级当前槽 boot，见下方步骤 | [下载启动镜像](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/boot_ksu_v332_d09.img) |
+| `elish_multiapp_volume-v1.3.1.zip` | `v1.3.1` ⭐ | 修复多应用音量弹窗、纵向滑块与 SoundField 自动恢复（关闭 `AUD-003`：授权前严格 SHA-256 核验） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_multiapp_volume-v1.3.1.zip) |
+| `elish_power_ab-v1.0.1.zip` | `v1.0.1` ⭐ | 开启 `deep` 深度休眠（约降耗 47%）并默认停用 Pogo 守护（含 `boot-completed.sh` + `pm_keep_guard.sh` 实机验收版） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_power_ab-v1.0.1.zip) |
+| `elish_pogo_usb.zip` | `v1.0.0-beta` | **仅限原装磁吸键盘用户**（Beta 征集实测，见下方风险提醒） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_pogo_usb.zip) |
+| `elish_otg_hdd_recover-v1.0.0-beta.zip` | `v1.0.0-beta` | **高阶可选**：2.5 寸机械硬盘热插拔假死一键单次 VBUS 救援 | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_otg_hdd_recover-v1.0.0-beta.zip) |
+| `elish_diag_collector-v1.2.0.zip` | `v1.2.0` ⭐ | **反馈 Bug 必用**：Windows 双击交互式一键取证（含崩溃黑匣子 + 自动 PII 脱敏） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_diag_collector-v1.2.0.zip) |
 | [`tools/collect_elish_diag.sh`](./tools/collect_elish_diag.sh) | 只读脚本 | 平板本机免电脑取证（单文件 POSIX `sh`，零写入、自动脱敏） | [直接查看脚本](./tools/collect_elish_diag.sh) |
 
 > [!NOTE]
 > 旧版 `v1.0.0` 中的 `elish_diag_collector.zip` 无自动脱敏，提交 Issue 前**请勿再使用旧版**，统一改用上表中的 **`v1.2.0`** 或本机只读脚本。
-> 相关文档：[`SHA256SUMS.txt`](./SHA256SUMS.txt) ｜ [`CHANGELOG.md`](./CHANGELOG.md) ｜ [`BUILD_VERIFY_REPORT.md`](./BUILD_VERIFY_REPORT.md) ｜ [`docs/REDLINE_AUDIT_REPORT.md`](./docs/REDLINE_AUDIT_REPORT.md) ｜ [`docs/DEBUGGING.md`](./docs/DEBUGGING.md)
+> 相关文档：[`SHA256SUMS.txt`](./SHA256SUMS.txt) ｜ [`CHANGELOG.md`](./CHANGELOG.md) ｜ [v1.1 验收报告](./docs/BUILD_VERIFY_REPORT_v1.1.md) ｜ [v1.0 历史报告](./BUILD_VERIFY_REPORT.md) ｜ [`docs/REDLINE_AUDIT_REPORT.md`](./docs/REDLINE_AUDIT_REPORT.md) ｜ [`docs/DEBUGGING.md`](./docs/DEBUGGING.md)
+
+---
+
+## v1.0 老用户免重刷升级 KernelSU v3.3.2
+
+已使用大硕鼠 D09 v1.0 的机友只需更新当前槽的 boot 和管理器，**无需重刷整包或清除数据**。无需 Root 的用户可跳过。仅适用于已解锁 BL 的小米平板 5 Pro Wi-Fi（`elish`）。先备份数据和当前可启动的 boot，核对设备与 SHA-256。
+
+1. 下载 `boot_ksu_v332_d09.img`（104,194,048 字节）。校验值应为 `76ef7e4007425ef12248a046d8e1ef835a1153d22ea03adec0cba565a401113f`。准备好官方 [KernelSU Manager v3.3.2](https://github.com/tiann/KernelSU/releases/tag/v3.3.2) 或 v1.1 包内 `KernelSU_v3.3.2_附加/KernelSU_v3.3.2_32767-release.apk`。
+2. 进入 bootloader 的 Fastboot 模式，在镜像所在目录查询当前槽。
+
+   ```sh
+   fastboot getvar current-slot
+   ```
+
+3. 记录返回的 `a` 或 `b`。下方 `<slot>` 必须替换为该字母，例如 `boot_a`。无法确认槽位时停止。只写当前槽，刷写成功后再重启。
+
+   ```sh
+   fastboot flash boot_<slot> boot_ksu_v332_d09.img
+   fastboot reboot
+   ```
+
+4. 开机后安装官方 Manager v3.3.2，打开一次以更新 `/data/adb/ksud`，再重启一次并检查管理器状态。
+
+> [!WARNING]
+> **4.19 非 GKI 内核严禁在 KernelSU Manager 内点击“更新内核”（Update Kernel）。** 请使用已审查的 D09 专用 LKM 启动镜像。
+
+**回滚**：重新进入 Fastboot，确认目标为刚才记录的槽。将升级前备份的原始镜像命名为 `boot_before_upgrade.img` 后执行以下命令。若原先使用 v1.0 的 KernelSU 镜像，其 SHA-256 为 `4aa1d0c49d4502fccf8791308b9ffd203d607fe6575d41b6e00bf55ce3c31315`。不要用 v1.1 中的同名镜像回滚。
+
+```sh
+fastboot flash boot_<slot> boot_before_upgrade.img
+fastboot reboot
+```
 
 ---
 
@@ -78,7 +121,7 @@
 - **谨慎混装第三方 OTG / 电源模块**
   - 请勿安装带后台高频轮询、强制改 `5000000`（5A）电流上限、强制改 USB 调试/写公钥或通配操作 `/sys/bus/usb/devices/usb*/authorized` 的第三方模块（会误伤内部 Pogo 总线 `usb1`/`usb2`）。
 - **首刷功耗与日常生态**
-  - 刚刷完系统后 `com.xiaomi.aicr` 等组件初始化会短暂拉高耗电，建议静置充电稳定一晚后再测待机；`KernelSU v3.3.1` + `Shizuku` + `InstallerX-Revived` 已验证运行稳定。
+  - 刚刷完系统后 `com.xiaomi.aicr` 等组件初始化会短暂拉高耗电，建议静置充电稳定一晚后再测待机；此前在 v1.0 上使用 `KernelSU v3.3.1` + `Shizuku` + `InstallerX-Revived` 已验证运行稳定。
 
 <details>
 <summary><b>🔬 展开查看 `AUD-001` 机械硬盘 OTG 内核与硬件根因证据</b></summary>
@@ -109,7 +152,7 @@
 | 原包默认基线 | `[s2idle]` ＋ `pogo_kb_daemon` 运行 | 6h 05m | -316 mAh | ~52.7 mAh/h | 无重启 |
 | 优化后默认 | `[deep]` ＋ `pogo_kb_daemon` 停用 | 3h 10m | -88 mAh | ~27.8 mAh/h (-47.2%) | 连续运行 9h+，零重启 |
 
-- **四枚 `boot*.img` 原位固化 `deep`**：仅修改 Android Boot Header v3 cmdline 中 6 个字节，将 `mem_sleep_default=s2idle` 替换为 `mem_sleep_default=deep`（Kernel、Ramdisk 与原包逐字节一致）。
+- **四枚 `boot*.img` 原位固化 `deep`**：v1.0 仅修改 Android Boot Header v3 cmdline 中 6 个字节，将 `mem_sleep_default=s2idle` 替换为 `mem_sleep_default=deep`（Kernel、Ramdisk 与原包逐字节一致）。v1.1 另更新可选 KernelSU 镜像中的 LKM。
 - **零改动 `vendor_a` 停用 Pogo 守护**：通过 `product_a` 原生 init 属性触发器默认关闭每 2 秒轮询的 `pogo_kb_daemon`（`persist.elish.pogo_kb.enable=0`），完全不触碰 `vendor_a` 与 `pm_keep_c29.ko`。
 
 ### 3. 原装磁吸键盘（Pogo）USB 总线修复（Beta）
@@ -128,11 +171,11 @@
 ### 方式 A：直接刷入完整线刷包（推荐，免 Root 开箱即用）
 1. 解压完整线刷包，直接运行 `elish刷机工具.exe`（或 `资料与清单\FLASH.bat`）刷入；
 2. 首次从官方或其他 ROM 刷入建议勾选 **清除用户数据（双清）**；
-3. 若选择刷入 `boot_ksu_v331.img`，开机后请安装附带的 `KernelSU Manager v3.3.1`，**严禁点击“更新内核”**。
+3. 若选择刷入 `boot_ksu_v331.img`，开机后请安装附带的 `KernelSU Manager v3.3.2`，**严禁点击“更新内核”**。
 
 ### 方式 B：已在原版 D09，按需刷入独立 KernelSU 模块
-- `elish_multiapp_volume.zip`：多应用音量 ＋ SoundField 自动恢复
-- `elish_power_ab.zip`：`deep` 休眠（带 `pm_keep` 门禁）＋ 默认停用 Pogo，内置快捷开关：
+- `elish_multiapp_volume-v1.3.1.zip`：多应用音量 ＋ SoundField 自动恢复
+- `elish_power_ab-v1.0.1.zip`：`deep` 休眠（带 `pm_keep` 门禁）＋ 默认停用 Pogo，内置快捷开关：
 
 ```bash
 su -c "sh /data/adb/modules/elish_power_ab/toggle_pogo.sh status"
@@ -164,9 +207,11 @@ su -c "sh /data/adb/modules/elish_power_ab/toggle_pogo.sh deep-off"
 
 ## English Summary
 
+D09 v1.0 users can flash the standalone boot to the active slot and install official Manager v3.3.2 without reflashing the ROM. The v1.1 cloud bundle retains the legacy v3.3.1 launcher label and filename for compatibility. Both images carry the same v3.3.2 LKM payload. Never tap **Update Kernel** on this non-GKI device.
+
 **Xiaomi Pad 5 Pro Wi-Fi (`elish` / `M2105K81AC`) — HyperOS 4 (D09) Fixes & KernelSU Module Suite**
 
-- **Full ROM Pack**: `v1.0.0` (2026-12-23) ｜ **Latest Modules & Tools Update**: `2026-12-27` (`v1.2.1`)
+- **Full ROM Pack**: `v1.1` (2026-12-27) ｜ **Latest Modules & Tools Update**: `2026-12-27` (`v1.2.2`)
 - **Base ROM**: Coolapk community port `elish OS4.0.6.13.XLZCNXM.D09 node9` (Android 17 / SDK 37, Kernel `4.19.325-perf-gc22fd1a13cba`)
 - **Key Fixes**:
   - **Multi-app volume & vertical slider fix** (`MiSound.apk`, `TYPE_APPLICATION_OVERLAY` fallback, one-shot overlay grant with strict pre-grant SHA-256 verification in `elish_multiapp_volume-v1.3.1.zip`, closing `AUD-003`) + **event-driven SoundField restore** (zero polling).
@@ -174,7 +219,7 @@ su -c "sh /data/adb/modules/elish_power_ab/toggle_pogo.sh deep-off"
   - **Pogo USB bus fix (Beta)**: [`elish_pogo_usb.zip`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0) (isolated from main ROM; report reboots/disconnects via Issues).
   - **2.5" HDD OTG hot-plug rescue (Experimental Beta, `AUD-001` verified)**: [`elish_otg_hdd_recover-v1.0.0-beta.zip`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/otg-recover-v1.0.0-beta) — manual one-shot KernelSU Action button that triggers a ~1.2 s physical VBUS cut via `/sys/class/typec/port0/port_type` (`sink`, auto-restoring `[dual]`) with 6 safety gates and zero background polling. A **powered PD Type-C hub** remains recommended for daily HDD use.
 - **Diagnostics & Downloads**:
-  - Updated core KernelSU modules (`v1.2.1`): [Release `v1.2.1`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.1) (`elish_multiapp_volume-v1.3.1.zip`, `elish_power_ab-v1.0.1.zip`)
+  - Updated core KernelSU modules (`v1.2.2`): [Release `v1.2.2`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.2) (`elish_multiapp_volume-v1.3.1.zip`, `elish_power_ab-v1.0.1.zip`)
   - Baseline `v1.0.0` suite (`elish_pogo_usb.zip`): [Release `v1.0.0`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.0.0)
   - Recommended Windows diagnostic collector (interactive double-click, crash black-box + default-ON PII redaction): [Release `v1.2.0`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.0) (or on-device [`tools/collect_elish_diag.sh`](./tools/collect_elish_diag.sh))
   - Verify hashes against [`SHA256SUMS.txt`](./SHA256SUMS.txt). **Never update the kernel inside KernelSU Manager** (`4.19` non-GKI). Feedback is welcome via [Issues](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/issues).
