@@ -38,7 +38,7 @@ KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://g
 
 网盘入口（含历史版本）：
 
-- **Google Drive（完整压缩包）**：[点击下载](https://drive.google.com/file/d/1W3J2wTrYMGhXMr15wdkj4uaXgKDsWxnu/view?usp=drive_link)
+- **Google Drive（完整压缩包）**：[点击下载](https://drive.google.com/drive/folders/1ytysBEjusuCZe29Eq1Bie7YQ2dTd_6un?usp=drive_link)
 - **OneDrive（完整分享目录）**：[点击访问](https://1drv.ms/f/c/374a711d9199b56c/IgDNNO6VDFcSQLr9NdSqCxXdAfG5vckFJuO6I45-4iwxijk?e=S982m6)
 - **百度网盘（国内分流）(老版本，等待国内大佬帮忙更新）**：[点击访问](https://pan.baidu.com/s/1cE2yDK8q9_hprd7EG8IuXw?pwd=ianp)（提取码：`ianp`）
 - **夸克网盘（国内分流）(老版本，等待国内大佬帮忙更新）**：[点击访问](https://pan.quark.cn/s/72f5eb7ef9fc?pwd=NRik#/list/share)（提取码：`NRik`）
