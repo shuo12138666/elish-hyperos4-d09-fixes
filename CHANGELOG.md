@@ -2,6 +2,18 @@
 
 本项目遵循语义化版本号记录变更；完整线刷整合包仅在攒够经实机验证的修复时重打包发布，小改动与诊断工具优先通过文档、独立 KernelSU 模块或工具包迭代。
 
+## [v1.2 Full Bundle & elish_open_flasher v1.1.0] — 2026-12-28
+
+### Added & Fixed
+- **开源零依赖 PowerShell 5.1 线刷与开机收尾工具 [`tools/flasher/`](./tools/flasher/) (`elish_open_flasher-v1.1.0.zip`)**：
+  - 基于对闭源 `elish刷机工具.exe` 及旧版脚本的只读取证审计（详见 [`docs/FLASHER_AUDIT.md`](./docs/FLASHER_AUDIT.md)），全面替代闭源启动器与旧版无槽位脚本；
+  - 彻底根治 Slot-B AVB 错槽 Bug：完整线刷前先执行 `fastboot set_active a` 并复核 `current-slot == a`，随后显式执行 `--disable-verity --disable-verification flash vbmeta_a` / `vbmeta_system_a`；
+  - 所有 `fastboot.exe` / `adb.exe` 调用全面改用 `System.Diagnostics.Process` 独立重定向 stdout/stderr（仅按退出码判错，彻底消除 PS 5.1 下正常 `stderr` 触发假报错的问题）；
+  - 新增 **模式 [2] 开机后一键收尾向导**：一键安装官方 KernelSU Manager v3.3.2，并单问确认是否使用小米原装磁吸键盘以自动校验安装（或推送）`pogo_kb_fix-v1.0.1.zip`、自动禁用/标记卸载已废弃 `elish_pogo_usb`，并在 `finally` 中强制执行 `adb kill-server` 防锁目录。
+- **全合一傻瓜版完整线刷包 `v1.2`（`elish_os4_D09_大硕鼠_v1.2_完整线刷包.7z`）**：
+  - 全部 `27 / 27` 枚分区镜像 100% 逐字节沿用 `v1.1` 已实机验收基线，仅将 `boot_ksu_v331.img` 恢复清晰命名 `boot_ksu_v332_d09.img`；
+  - 彻底清除 `elish刷机工具.exe`、`boot_ksu_v331.img`、`elish_pogo_usb.zip`、`KernelSU_v3.3.1_附加` 及旧版无槽位脚本；同步收录 `pogo_kb_fix-v1.0.1.zip`、`elish_power_ab-v1.0.2.zip`、`elish_multiapp_volume-v1.3.1.zip`、`elish_otg_hdd_recover-v1.0.0-beta.zip`、`elish_diag_collector-v1.2.0.zip` 与 `collect_elish_diag.sh`；详见 [`docs/BUILD_VERIFY_REPORT_v1.2.md`](./docs/BUILD_VERIFY_REPORT_v1.2.md)。
+
 ## [v1.2.3] — 2026-12-28
 
 ### Added & Fixed

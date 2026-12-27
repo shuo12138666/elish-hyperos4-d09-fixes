@@ -3,12 +3,12 @@
 ![Device](https://img.shields.io/badge/Device-Xiaomi%20Pad%205%20Pro%20(elish)-orange)
 ![Android](https://img.shields.io/badge/Android-17%20(HyperOS%204%20D09)-blue)
 ![Kernel](https://img.shields.io/badge/Kernel-4.19.325-informational)
-![ROM](https://img.shields.io/badge/ROM%20Pack-v1.1-brightgreen)
+![ROM](https://img.shields.io/badge/ROM%20Pack-v1.2-brightgreen)
 ![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.2.3-blue)
 ![Root](https://img.shields.io/badge/Root-KernelSU%20v3.3.2-success)
 
 - **整合修复作者**：大硕鼠（大硕鼠12138）
-- **完整线刷包版本**：`v1.1`（2026-12-27）｜**独立模块与取证工具更新**：`2026-12-28`
+- **完整线刷包版本**：`v1.2`（2026-12-28）｜**独立模块与取证工具更新**：`2026-12-28`
 - **适配机型**：Xiaomi Pad 5 Pro Wi-Fi（代号 `elish`，型号 `M2105K81AC`）
 - **上游基底**：酷安原移植包 `elish OS4.0.6.13.XLZCNXM.D09 node9`（2026-12-19 音效双清可用版，Android 17 / SDK 37，内核 `4.19.325-perf-gc22fd1a13cba`）
 - **酷安原帖**：[点击访问](https://www.coolapk.com/feed/75758496?s=NTZmMTBiY2MxNzk1ZDdmZzZiMmM4NWUwega1675)
@@ -24,15 +24,13 @@
 
 ## 下载地址
 
-### 1. 完整整合线刷包（推荐普通用户：开箱即用，免刷 Root / 模块）
+### 1. 完整整合线刷包（推荐普通用户：全合一傻瓜版，免刷闭源工具）
 
-完整线刷包 **v1.1** 通过网盘分发，GitHub Release 只提供独立启动镜像、四个模块、取证工具和校验文件。各分流同步时间可能不同，请按文件名和 SHA-256 确认版本。
+完整线刷包 **v1.2** 通过网盘分发，全面换用开源 PowerShell 5.1 线刷与收尾一体工具 [`elish_flasher v1.1.0`](./tools/flasher/README_FLASHER.md)（根治 B 槽 AVB 错槽并内置开机后一键装 KSU v3.3.2 / 原装磁吸键盘修复向导），KernelSU 启动镜像恢复清晰命名 **`boot_ksu_v332_d09.img`**（27 枚分区镜像 100% 逐字节继承 v1.1）。各分流同步时间可能不同，请按文件名和 SHA-256 确认版本：
 
 ```text
-0b4d3f607534dd6c9678faf40387223f9d25a4fa84ea79f1bccb12da1be85761  elish_os4_D09_大硕鼠_v1.1_完整线刷包.7z
+543fee15d108e9f68c70f0138b1d4591ce6bc0cbacb7f43a3dd558655e38762a  elish_os4_D09_大硕鼠_v1.2_完整线刷包.7z
 ```
-
-**Option A 文件名说明**：原版 `elish刷机工具.exe` 固定读取 `资料与清单/images/boot_ksu_v331.img`，界面仍显示 v3.3.1。v1.1 包内这个文件与独立下载的 `boot_ksu_v332_d09.img` 逐字节一致，实际为 **D09 KernelSU v3.3.2 LKM**。请勿改名。默认 `boot.img` 保持不变。
 
 KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://github.com/justistab3-bot/elish-ksu-v331-lkm/releases/tag/v3.3.2-elish-4.19.325)（`v3.3.2-elish-4.19.325`）。
 
@@ -51,6 +49,7 @@ KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://g
 
 | 文件 / 工具 | 版本 | 适用人群与用途 | 直达下载 |
 | :--- | :--- | :--- | :--- |
+| `elish_open_flasher-v1.1.0.zip` | `v1.1.0` ⭐ | **开源 PS 5.1 线刷与收尾工具**（取代 `elish刷机工具.exe`：根治 B 槽 AVB + 开机后一键装 KSU v3.3.2 与磁吸键盘修复） | [查看源码](./tools/flasher/) / [审计报告](./docs/FLASHER_AUDIT.md) |
 | `boot_ksu_v332_d09.img` | `v3.3.2 LKM` | D09 v1.0 仅升级当前槽 boot，见下方步骤 | [下载启动镜像](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/boot_ksu_v332.img) |
 | `elish_multiapp_volume-v1.3.1.zip` | `v1.3.1` ⭐ | 修复多应用音量弹窗、纵向滑块与 SoundField 自动恢复（关闭 `AUD-003`：授权前严格 SHA-256 核验） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_multiapp_volume-v1.3.1.zip) |
 | `elish_power_ab-v1.0.2.zip` | `v1.0.2` ⭐ | 开启 `deep` 深度休眠（约降耗 47%）并默认停用 Pogo 守护（含 `pm_keep_guard.sh` 校验，完整兼容 `pogo_kb_fix` / `pogo_kb_daemon_patched` 启停与状态检测） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.3/elish_power_ab-v1.0.2.zip) |
@@ -62,7 +61,7 @@ KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://g
 
 > [!NOTE]
 > 旧版 `v1.0.0` 中的 `elish_diag_collector.zip` 无自动脱敏，提交 Issue 前**请勿再使用旧版**，统一改用上表中的 **`v1.2.0`** 或本机只读脚本。
-> 相关文档：[`SHA256SUMS.txt`](./SHA256SUMS.txt) ｜ [`CHANGELOG.md`](./CHANGELOG.md) ｜ [v1.1 验收报告](./docs/BUILD_VERIFY_REPORT_v1.1.md) ｜ [v1.0 历史报告](./BUILD_VERIFY_REPORT.md) ｜ [`docs/REDLINE_AUDIT_REPORT.md`](./docs/REDLINE_AUDIT_REPORT.md) ｜ [`docs/DEBUGGING.md`](./docs/DEBUGGING.md)
+> 相关文档：[`SHA256SUMS.txt`](./SHA256SUMS.txt) ｜ [`CHANGELOG.md`](./CHANGELOG.md) ｜ [v1.2 验收报告](./docs/BUILD_VERIFY_REPORT_v1.2.md) ｜ [刷机工具审计](./docs/FLASHER_AUDIT.md) ｜ [v1.1 历史报告](./docs/BUILD_VERIFY_REPORT_v1.1.md) ｜ [v1.0 历史报告](./BUILD_VERIFY_REPORT.md) ｜ [`docs/REDLINE_AUDIT_REPORT.md`](./docs/REDLINE_AUDIT_REPORT.md) ｜ [`docs/DEBUGGING.md`](./docs/DEBUGGING.md)
 
 ---
 
@@ -171,10 +170,9 @@ fastboot reboot
 <details>
 <summary><b>📦 使用方式与刷机提醒（点击展开）</b></summary>
 
-### 方式 A：直接刷入完整线刷包（推荐，免 Root 开箱即用）
-1. 解压完整线刷包，直接运行 `elish刷机工具.exe`（或 `资料与清单\FLASH.bat`）刷入；
-2. 首次从官方或其他 ROM 刷入建议勾选 **清除用户数据（双清）**；
-3. 若选择刷入 `boot_ksu_v331.img`，开机后请安装附带的 `KernelSU Manager v3.3.2`，**严禁点击“更新内核”**。
+### 方式 A：直接刷入完整线刷包 v1.2（推荐，两步傻瓜化）
+1. 解压 `v1.2` 完整线刷包，平板进 Bootloader 连电脑，直接双击 `完整线刷包\elish_flasher.bat` → 选择 **`[1] 一键完整线刷`**（自动切槽 A + 显式关闭 `vbmeta_a` + 全量 SHA-256 校验；需要 Root 直接选择 `boot_ksu_v332_d09.img`，跨版本建议双清）；
+2. 开机进入系统并开启 USB 调试后，再次双击 `elish_flasher.bat` → 选择 **`[2] 开机后一键收尾`**，一键安装官方 `KernelSU Manager v3.3.2` 并按需自动配置 `pogo_kb_fix-v1.0.1.zip`（无磁吸键盘选 `N` 跳过以保持极致待机）；**严禁在管理器内点击“更新内核”**。
 
 ### 方式 B：已在原版 D09，按需刷入独立 KernelSU 模块
 - `elish_multiapp_volume-v1.3.1.zip`：多应用音量 ＋ SoundField 自动恢复
@@ -216,7 +214,7 @@ D09 v1.0 users can flash the standalone boot to the active slot and install offi
 
 **Xiaomi Pad 5 Pro Wi-Fi (`elish` / `M2105K81AC`) — HyperOS 4 (D09) Fixes & KernelSU Module Suite**
 
-- **Full ROM Pack**: `v1.1` (2026-12-27) ｜ **Latest Modules & Tools Update**: `2026-12-28` (`v1.2.3`)
+- **Full ROM Pack**: `v1.2` (2026-12-28) ｜ **Latest Modules & Tools Update**: `2026-12-28` (`v1.2.3` + `elish_open_flasher v1.1.0`)
 - **Base ROM**: Coolapk community port `elish OS4.0.6.13.XLZCNXM.D09 node9` (Android 17 / SDK 37, Kernel `4.19.325-perf-gc22fd1a13cba`)
 - **Key Fixes**:
   - **Multi-app volume & vertical slider fix** (`MiSound.apk`, `TYPE_APPLICATION_OVERLAY` fallback, one-shot overlay grant with strict pre-grant SHA-256 verification in `elish_multiapp_volume-v1.3.1.zip`, closing `AUD-003`) + **event-driven SoundField restore** (zero polling).
