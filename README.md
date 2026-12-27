@@ -51,7 +51,7 @@ KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://g
 
 | 文件 / 工具 | 版本 | 适用人群与用途 | 直达下载 |
 | :--- | :--- | :--- | :--- |
-| `boot_ksu_v332_d09.img` | `v3.3.2 LKM` | D09 v1.0 仅升级当前槽 boot，见下方步骤 | [下载启动镜像](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/boot_ksu_v332_d09.img) |
+| `boot_ksu_v332_d09.img` | `v3.3.2 LKM` | D09 v1.0 仅升级当前槽 boot，见下方步骤 | [下载启动镜像](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/boot_ksu_v332.img) |
 | `elish_multiapp_volume-v1.3.1.zip` | `v1.3.1` ⭐ | 修复多应用音量弹窗、纵向滑块与 SoundField 自动恢复（关闭 `AUD-003`：授权前严格 SHA-256 核验） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_multiapp_volume-v1.3.1.zip) |
 | `elish_power_ab-v1.0.1.zip` | `v1.0.1` ⭐ | 开启 `deep` 深度休眠（约降耗 47%）并默认停用 Pogo 守护（含 `boot-completed.sh` + `pm_keep_guard.sh` 实机验收版） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_power_ab-v1.0.1.zip) |
 | `elish_pogo_usb.zip` | `v1.0.0-beta` | **仅限原装磁吸键盘用户**（Beta 征集实测，见下方风险提醒） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_pogo_usb.zip) |
