@@ -17,14 +17,16 @@
 ## [v1.2.3] — 2026-12-28
 
 ### Added & Fixed
-- **新增 `pogo_kb_fix-v1.0.1.zip`（仅限原装磁吸键盘用户，致谢 `workbuddy` / 酷安社区）**：
+- **新增 `pogo_kb_fix-v1.0.2.zip`（仅限原装磁吸键盘用户，致谢 `workbuddy` / 酷安社区）**：
   - 逐字节保留经审计的 2 字节 `.rodata` 补丁版 `pogo_kb_daemon_patched`（`13,272` B，SHA-256 `bec1e1cb4fdb57d9f4ef7487faa0a406a2af6199cf857be18b739efd423c72e5`，仅修改偏移 `0x0b61..0x0b62`：`"83"` → `"KB"`），修复 `irq_count()` 误读触屏中断计数引发的假拔下与键盘断连；
-  - 补充 `customize.sh`（校验 `elish` 机型并在检测到已废弃 `elish_pogo_usb` 处于启用态时中止安装）、`uninstall.sh`（精准停止 `pogo_kb_daemon_patched` 并清理模块日志）、`128 KB` 日志截断与 `0644` 权限，以及 `service.sh` 开机等待超时安全退出保护。
+  - **新增自动 `s2idle` 防睡死守卫**：开机确认 `pogo_kb_daemon_patched` 运行后自动将 `/sys/power/mem_sleep` 切换并回读校验为 `[s2idle]`，消除原装磁吸键盘与 `mem_sleep=deep` 叠加导致的待机睡死（休眠后无法唤醒）；禁用或卸载模块并重启后自动恢复 `deep`；
+  - 保留 `customize.sh`（校验 `elish` 机型并在检测到已废弃 `elish_pogo_usb` 处于启用态时中止安装）、`uninstall.sh`（精准停止 `pogo_kb_daemon_patched` 并清理模块日志）、`128 KB` 日志截断与 `0644` 权限，以及 `service.sh` 开机等待超时安全退出保护。
 - **正式废弃 `elish_pogo_usb.zip`（`v1.0.0-beta`）**：
-  - 确认旧模块修改 `elish.xml`（`support_iic_keyboard=false` / `support_usb_keyboard=true`）会触发 `system_server` 内 `com.android.server.input.padkeyboard.KeyboardAuthHelper` / `MiDevAuthService` `SecurityException` 导致软重启循环，已在 `README.md` 标明废弃并引导迁移至 `pogo_kb_fix-v1.0.1.zip`。
-- **`elish_power_ab` 升级至 `v1.0.2`（全面兼容 `pogo_kb_fix`）**：
-  - 保持 `pm_keep_guard.sh`、`boot-completed.sh`、`mem_sleep_default=deep` 及 `a600000.ssusb` 行为零改动；
-  - `service.sh` 与 `toggle_pogo.sh` 现已识别启用态 `/data/adb/modules/pogo_kb_fix` 与 `pogo_kb_daemon_patched` 进程 PID，完善 `status` / `off` / `persist-off` / `on` / `persist-on` 启停联动，并对仍处于启用态的已废弃 `elish_pogo_usb` 输出明确告警与拒绝启动保护。
+  - 确认旧模块修改 `elish.xml`（`support_iic_keyboard=false` / `support_usb_keyboard=true`）会触发 `system_server` 内 `com.android.server.input.padkeyboard.KeyboardAuthHelper` / `MiDevAuthService` `SecurityException` 导致软重启循环，已在 `README.md` 标明废弃并引导迁移至 `pogo_kb_fix-v1.0.2.zip`。
+- **`elish_power_ab` 升级至 `v1.0.3`（与 `pogo_kb_fix` 双向防睡死联动）**：
+  - 保持 `pm_keep_guard.sh`、`boot-completed.sh`、`config.conf`、无键盘用户的 `mem_sleep_default=deep` 及 `a600000.ssusb` 行为零改动；
+  - `service.sh` 检测到启用态 `/data/adb/modules/pogo_kb_fix` 时自动跳过 `deep`（`deep_policy=SKIPPED_POGO_KB_ACTIVE`），若当前为 `[deep]` 则主动切回 `s2idle` 并保持 `pogo_kb_daemon_patched` 运行；
+  - `toggle_pogo.sh` 识别双进程 PID，`status`（严格只读）输出 `deep_policy=SKIPPED_POGO_KB_ACTIVE`；`deep-on` 在 `pogo_kb_fix` 启用时默认拒绝切换（需 `--force` 显式覆盖，且 `--force` 绝不绕过 `pm_keep_c29.ko` 哈希验证），并对启用态 `elish_pogo_usb` 输出明确告警与拒绝启动保护。
 
 ## [v1.2.2] — 2026-12-27
 
