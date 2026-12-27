@@ -2,6 +2,18 @@
 
 本项目遵循语义化版本号记录变更；完整线刷整合包仅在攒够经实机验证的修复时重打包发布，小改动与诊断工具优先通过文档、独立 KernelSU 模块或工具包迭代。
 
+## [v1.2.3] — 2026-12-28
+
+### Added & Fixed
+- **新增 `pogo_kb_fix-v1.0.1.zip`（仅限原装磁吸键盘用户，致谢 `workbuddy` / 酷安社区）**：
+  - 逐字节保留经审计的 2 字节 `.rodata` 补丁版 `pogo_kb_daemon_patched`（`13,272` B，SHA-256 `bec1e1cb4fdb57d9f4ef7487faa0a406a2af6199cf857be18b739efd423c72e5`，仅修改偏移 `0x0b61..0x0b62`：`"83"` → `"KB"`），修复 `irq_count()` 误读触屏中断计数引发的假拔下与键盘断连；
+  - 补充 `customize.sh`（校验 `elish` 机型并在检测到已废弃 `elish_pogo_usb` 处于启用态时中止安装）、`uninstall.sh`（精准停止 `pogo_kb_daemon_patched` 并清理模块日志）、`128 KB` 日志截断与 `0644` 权限，以及 `service.sh` 开机等待超时安全退出保护。
+- **正式废弃 `elish_pogo_usb.zip`（`v1.0.0-beta`）**：
+  - 确认旧模块修改 `elish.xml`（`support_iic_keyboard=false` / `support_usb_keyboard=true`）会触发 `system_server` 内 `com.android.server.input.padkeyboard.KeyboardAuthHelper` / `MiDevAuthService` `SecurityException` 导致软重启循环，已在 `README.md` 标明废弃并引导迁移至 `pogo_kb_fix-v1.0.1.zip`。
+- **`elish_power_ab` 升级至 `v1.0.2`（全面兼容 `pogo_kb_fix`）**：
+  - 保持 `pm_keep_guard.sh`、`boot-completed.sh`、`mem_sleep_default=deep` 及 `a600000.ssusb` 行为零改动；
+  - `service.sh` 与 `toggle_pogo.sh` 现已识别启用态 `/data/adb/modules/pogo_kb_fix` 与 `pogo_kb_daemon_patched` 进程 PID，完善 `status` / `off` / `persist-off` / `on` / `persist-on` 启停联动，并对仍处于启用态的已废弃 `elish_pogo_usb` 输出明确告警与拒绝启动保护。
+
 ## [v1.2.2] — 2026-12-27
 
 - 新增经实机验证的 `boot_ksu_v332_d09.img`。v1.0 用户只需更新当前槽 boot、安装官方 Manager v3.3.2 并打开一次更新 `ksud`，再重启。4.19 非 GKI 严禁在管理器内点击“更新内核”。

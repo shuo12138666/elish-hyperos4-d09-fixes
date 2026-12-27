@@ -1,3 +1,7 @@
+# GitHub Release v1.2.3 (2026-12-28)
+7333863893bc60e6fc97e5fa63e616dd8acf10378e1d2e7f1f048a3057c1b060  pogo_kb_fix-v1.0.1.zip
+5e464d39c32ba903c2ca643cfb9415df0809d7dc59de64f21994b9a6cddcc37c  elish_power_ab-v1.0.2.zip
+
 # GitHub Release v1.2.2 (2026-12-27)
 76ef7e4007425ef12248a046d8e1ef835a1153d22ea03adec0cba565a401113f  boot_ksu_v332_d09.img
 4f727ecade0e058baa2e2f7dfcb00a758cb479a35b367354c27d6a9ec368108d  elish_diag_collector-v1.2.0.zip
