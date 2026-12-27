@@ -4,7 +4,7 @@
 ![Android](https://img.shields.io/badge/Android-17%20(HyperOS%204%20D09)-blue)
 ![Kernel](https://img.shields.io/badge/Kernel-4.19.325-informational)
 ![ROM](https://img.shields.io/badge/ROM%20Pack-v1.2-brightgreen)
-![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.2.3-blue)
+![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.2.4-blue)
 ![Root](https://img.shields.io/badge/Root-KernelSU%20v3.3.2-success)
 
 - **整合修复作者**：大硕鼠（大硕鼠12138）
@@ -24,12 +24,12 @@
 
 ## 下载地址
 
-### 1. 完整整合线刷包（推荐普通用户：全合一傻瓜版，免刷闭源工具）
+### 1. 完整整合线刷包（推荐普通用户：内置单文件开源图形工具，开箱即刷）
 
-完整线刷包 **v1.2** 通过网盘分发，全面换用开源 PowerShell 5.1 线刷与收尾一体工具 [`elish_flasher v1.1.0`](./tools/flasher/README_FLASHER.md)（根治 B 槽 AVB 错槽并内置开机后一键装 KSU v3.3.2 / 原装磁吸键盘修复向导），KernelSU 启动镜像恢复清晰命名 **`boot_ksu_v332_d09.img`**（27 枚分区镜像 100% 逐字节继承 v1.1）。各分流同步时间可能不同，请按文件名和 SHA-256 确认版本：
+完整线刷包 **v1.2** 通过网盘分发，内置单文件 Go + WebView2 开源图形工具 **`双击打开_elish刷机工具.exe`**（[`v2.1.0` 源码](./tools/flasher/)｜根治 B 槽 AVB 错槽 + 5 标签一体化工作台，无黑框、无旧版脚本杂物），KernelSU 启动镜像恢复清晰命名 **`boot_ksu_v332_d09.img`**（27 枚分区镜像 100% 逐字节继承 v1.1），同步收录 `pogo_kb_fix-v1.0.2.zip`（含自动 `s2idle` 防睡死保护）与 `elish_power_ab-v1.0.3.zip`。各分流同步时间可能不同，请按文件名和 SHA-256 确认版本：
 
 ```text
-543fee15d108e9f68c70f0138b1d4591ce6bc0cbacb7f43a3dd558655e38762a  elish_os4_D09_大硕鼠_v1.2_完整线刷包.7z
+efc717294e70aa63c358a5dc4c46ee5588e8267d47dc99bbd5165ad94a4e43d5  elish_os4_D09_大硕鼠_v1.2_完整线刷包.7z  (6,724,835,928 B)
 ```
 
 KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://github.com/justistab3-bot/elish-ksu-v331-lkm/releases/tag/v3.3.2-elish-4.19.325)（`v3.3.2-elish-4.19.325`）。
@@ -49,11 +49,11 @@ KernelSU v3.3.2 LKM 适配致谢：[justistab3-bot/elish-ksu-v331-lkm](https://g
 
 | 文件 / 工具 | 版本 | 适用人群与用途 | 直达下载 |
 | :--- | :--- | :--- | :--- |
-| `elish_open_flasher-v1.1.0.zip` | `v1.1.0` ⭐ | **开源 PS 5.1 线刷与收尾工具**（取代 `elish刷机工具.exe`：根治 B 槽 AVB + 开机后一键装 KSU v3.3.2 与磁吸键盘修复） | [查看源码](./tools/flasher/) / [审计报告](./docs/FLASHER_AUDIT.md) |
+| `elish_open_flasher-v2.1.0-win64.zip` | `v2.1.0` ⭐ | **开源 Go + WebView2 单文件图形刷机工具**（`双击打开_elish刷机工具.exe`：取代旧版闭源工具，根治 B 槽 AVB + 5 标签一体化工作台；[源码](./tools/flasher/) / [审计](./docs/FLASHER_AUDIT.md)） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.4/elish_open_flasher-v2.1.0-win64.zip) |
 | `boot_ksu_v332_d09.img` | `v3.3.2 LKM` | D09 v1.0 仅升级当前槽 boot，见下方步骤 | [下载启动镜像](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/boot_ksu_v332.img) |
 | `elish_multiapp_volume-v1.3.1.zip` | `v1.3.1` ⭐ | 修复多应用音量弹窗、纵向滑块与 SoundField 自动恢复（关闭 `AUD-003`：授权前严格 SHA-256 核验） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_multiapp_volume-v1.3.1.zip) |
-| `elish_power_ab-v1.0.3.zip` | `v1.0.3` ⭐ | 开启 `deep` 深度休眠（约降耗 47%）并默认停用 Pogo 守护（含 `pm_keep_guard.sh` 校验；检测到 `pogo_kb_fix` 启用时自动跳过 `deep` 并强制 `s2idle` 防磁吸键盘待机睡死） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.3/elish_power_ab-v1.0.3.zip) |
-| `pogo_kb_fix-v1.0.2.zip` | `v1.0.2` | **仅限原装磁吸键盘用户**：2 字节 `.rodata` 补丁修复假拔下，开机自动切 `s2idle` 防止与 `deep` 叠加睡死（卸载重启即自动恢复 `deep`）；**无键盘请勿安装**；**与已废弃 `elish_pogo_usb` 严格互斥** | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.3/pogo_kb_fix-v1.0.2.zip) |
+| `elish_power_ab-v1.0.3.zip` | `v1.0.3` ⭐ | 开启 `deep` 深度休眠（约降耗 47%）并默认停用 Pogo 守护（含 `pm_keep_guard.sh` 校验；检测到 `pogo_kb_fix` 启用时自动跳过 `deep` 并强制 `s2idle` 防磁吸键盘待机睡死） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.4/elish_power_ab-v1.0.3.zip) |
+| `pogo_kb_fix-v1.0.2.zip` | `v1.0.2` | **仅限原装磁吸键盘用户**：2 字节 `.rodata` 补丁修复假拔下，开机自动切 `s2idle` 防止与 `deep` 叠加睡死（卸载重启即自动恢复 `deep`）；**无键盘请勿安装**；**与已废弃 `elish_pogo_usb` 严格互斥** | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.4/pogo_kb_fix-v1.0.2.zip) |
 | ~~`elish_pogo_usb.zip`~~ | **Deprecated（已废弃）** | ⚠️ **请立即禁用/卸载**：修改 `elish.xml`（`support_iic_keyboard=false` / `support_usb_keyboard=true`）会触发 `system_server` 内 `com.android.server.input.padkeyboard.KeyboardAuthHelper` / `MiDevAuthService` `SecurityException` 导致软重启循环；请改用上方 `pogo_kb_fix-v1.0.2.zip` | 已废弃（停止推荐） |
 | `elish_otg_hdd_recover-v1.0.0-beta.zip` | `v1.0.0-beta` | **高阶可选**：2.5 寸机械硬盘热插拔假死一键单次 VBUS 救援 | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_otg_hdd_recover-v1.0.0-beta.zip) |
 | `elish_diag_collector-v1.2.0.zip` | `v1.2.0` ⭐ | **反馈 Bug 必用**：Windows 双击交互式一键取证（含崩溃黑匣子 + 自动 PII 脱敏） | [直接下载](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/download/v1.2.2/elish_diag_collector-v1.2.0.zip) |
@@ -170,9 +170,9 @@ fastboot reboot
 <details>
 <summary><b>📦 使用方式与刷机提醒（点击展开）</b></summary>
 
-### 方式 A：直接刷入完整线刷包 v1.2（推荐，两步傻瓜化）
-1. 解压 `v1.2` 完整线刷包，平板进 Bootloader 连电脑，直接双击 `完整线刷包\elish_flasher.bat` → 选择 **`[1] 一键完整线刷`**（自动切槽 A + 显式关闭 `vbmeta_a` + 全量 SHA-256 校验；需要 Root 直接选择 `boot_ksu_v332_d09.img`，跨版本建议双清）；
-2. 开机进入系统并开启 USB 调试后，再次双击 `elish_flasher.bat` → 选择 **`[2] 开机后一键收尾`**，一键安装官方 `KernelSU Manager v3.3.2` 并按需自动配置 `pogo_kb_fix-v1.0.1.zip`（无磁吸键盘选 `N` 跳过以保持极致待机）；**严禁在管理器内点击“更新内核”**。
+### 方式 A：直接刷入完整线刷包 v1.2（推荐，两步上手）
+1. 解压 `v1.2` 完整线刷包，平板进 Fastboot 连电脑，直接双击 `完整线刷包\双击打开_elish刷机工具.exe` → 在 **「一键线刷」** 选择启动镜像（需 Root 选 `boot_ksu_v332_d09.img`，跨版本选双清重刷）→ 点击 **「开始刷机」**（自动全量校验 + 切 A 槽并复核 + 显式禁用 `vbmeta_a`）；
+2. 开机进入系统并开启 USB 调试后，切换到 **「开机收尾与模块」**，点击 **「安装管理器」** 安装官方 `KernelSU Manager v3.3.2`，仅原装磁吸键盘用户勾选安装 `pogo_kb_fix-v1.0.2.zip`（无键盘切勿勾选以保持极致待机）；**严禁在管理器内点击「更新内核」**。
 
 ### 方式 B：已在原版 D09，按需刷入独立 KernelSU 模块
 - `elish_multiapp_volume-v1.3.1.zip`：多应用音量 ＋ SoundField 自动恢复
@@ -214,7 +214,7 @@ D09 v1.0 users can flash the standalone boot to the active slot and install offi
 
 **Xiaomi Pad 5 Pro Wi-Fi (`elish` / `M2105K81AC`) — HyperOS 4 (D09) Fixes & KernelSU Module Suite**
 
-- **Full ROM Pack**: `v1.2` (2026-12-28) ｜ **Latest Modules & Tools Update**: `2026-12-28` (`v1.2.3` + `elish_open_flasher v1.1.0`)
+- **Full ROM Pack**: `v1.2` (2026-12-28) ｜ **Latest Modules & Tools Update**: `2026-12-28` (`v1.2.4` — Go + WebView2 `elish_open_flasher v2.1.0` & Pogo `s2idle` wake fix)
 - **Base ROM**: Coolapk community port `elish OS4.0.6.13.XLZCNXM.D09 node9` (Android 17 / SDK 37, Kernel `4.19.325-perf-gc22fd1a13cba`)
 - **Key Fixes**:
   - **Multi-app volume & vertical slider fix** (`MiSound.apk`, `TYPE_APPLICATION_OVERLAY` fallback, one-shot overlay grant with strict pre-grant SHA-256 verification in `elish_multiapp_volume-v1.3.1.zip`, closing `AUD-003`) + **event-driven SoundField restore** (zero polling).
@@ -223,7 +223,7 @@ D09 v1.0 users can flash the standalone boot to the active slot and install offi
   - **Deprecated — `elish_pogo_usb.zip`**: Modifies `elish.xml` (`support_iic_keyboard=false` / `support_usb_keyboard=true`), triggering `com.android.server.input.padkeyboard.KeyboardAuthHelper` / `MiDevAuthService` `SecurityException` soft-reboot loops in `system_server`. Disable/remove it immediately.
   - **2.5" HDD OTG hot-plug rescue (Experimental Beta, `AUD-001` verified)**: [`elish_otg_hdd_recover-v1.0.0-beta.zip`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/otg-recover-v1.0.0-beta) — manual one-shot KernelSU Action button that triggers a ~1.2 s physical VBUS cut via `/sys/class/typec/port0/port_type` (`sink`, auto-restoring `[dual]`) with 6 safety gates and zero background polling. A **powered PD Type-C hub** remains recommended for daily HDD use.
 - **Diagnostics & Downloads**:
-  - Updated Pogo & Power modules (`v1.2.3`): [Release `v1.2.3`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.3) (`pogo_kb_fix-v1.0.2.zip`, `elish_power_ab-v1.0.3.zip`)
+  - Open-Source Go + WebView2 Flasher & Pogo `s2idle` Wake Fix (`v1.2.4`, Latest): [Release `v1.2.4`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.4) (`elish_open_flasher-v2.1.0-win64.zip`, `pogo_kb_fix-v1.0.2.zip`, `elish_power_ab-v1.0.3.zip`)
   - KernelSU v3.3.2 boot & core modules (`v1.2.2`): [Release `v1.2.2`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.2) (`boot_ksu_v332_d09.img`, `elish_multiapp_volume-v1.3.1.zip`, `elish_otg_hdd_recover-v1.0.0-beta.zip`, `elish_diag_collector-v1.2.0.zip`)
   - Recommended Windows diagnostic collector (interactive double-click, crash black-box + default-ON PII redaction): [Release `v1.2.0`](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/releases/tag/v1.2.0) (or on-device [`tools/collect_elish_diag.sh`](./tools/collect_elish_diag.sh))
   - Verify hashes against [`SHA256SUMS.txt`](./SHA256SUMS.txt). **Never update the kernel inside KernelSU Manager** (`4.19` non-GKI). Feedback is welcome via [Issues](https://github.com/shuo12138666/elish-hyperos4-d09-fixes/issues).

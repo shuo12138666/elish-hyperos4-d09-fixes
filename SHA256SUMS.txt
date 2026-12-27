@@ -1,10 +1,15 @@
-# Open-Source Flasher v1.1.0 & Cloud Drive Full Bundle v1.2 (2026-12-28)
-6073588ba7056e43eb7e5a67b94bade2de771628c826449b41f332532cf72958  elish_open_flasher-v1.1.0.zip
-543fee15d108e9f68c70f0138b1d4591ce6bc0cbacb7f43a3dd558655e38762a  elish_os4_D09_大硕鼠_v1.2_完整线刷包.7z
-
-# GitHub Release v1.2.3 (2026-12-28)
+# GitHub Release v1.2.4 (2026-12-28)
+59c125c461e728df381357970051db415a8cde880728b03c1f274addc47e326f  elish_open_flasher-v2.1.0-win64.zip
+c1dcfd25c70bd3523c47a3c367c7adbf4f9ac3a1176b7c2821f8a74d526cdff8  双击打开_elish刷机工具.exe
 77d6ee209f7b92635dbff28b2b0dded9cd4c3d19fd3b3e2c0c19aeae5d3ea0aa  pogo_kb_fix-v1.0.2.zip
 993fc0e5a860b0f18d46a0e67105032f6a8f5e728062332484047b8da07befde  elish_power_ab-v1.0.3.zip
+
+# Cloud Drive Full Bundle v1.2 (2026-12-28)
+efc717294e70aa63c358a5dc4c46ee5588e8267d47dc99bbd5165ad94a4e43d5  elish_os4_D09_大硕鼠_v1.2_完整线刷包.7z
+
+# GitHub Release v1.2.3 (2026-12-28)
+7333863893bc60e6fc97e5fa63e616dd8acf10378e1d2e7f1f048a3057c1b060  pogo_kb_fix-v1.0.1.zip
+5e464d39c32ba903c2ca643cfb9415df0809d7dc59de64f21994b9a6cddcc37c  elish_power_ab-v1.0.2.zip
 
 # GitHub Release v1.2.2 (2026-12-27)
 76ef7e4007425ef12248a046d8e1ef835a1153d22ea03adec0cba565a401113f  boot_ksu_v332_d09.img

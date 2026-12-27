@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="elish-token" content="__ELISH_SESSION_TOKEN__" />
+  <title>小米平板 5 Pro (elish) HyperOS 4 D09 开源刷机工具</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app-frame">
+    <!-- Left Navigation Sidebar (220px) -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <rect x="3" y="4.5" width="18" height="15" rx="3" stroke="currentColor" stroke-width="1.8" opacity="0.45"/>
+            <path d="M12.6 7L8.2 13H11.8L11.2 17.5L15.8 11.3H12.2L12.6 7Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">elish 刷机工具</div>
+          <div class="brand-meta"><span id="app-version-pill">v2.1.0</span> · HyperOS 4 D09</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist">
+        <button class="nav-btn active" data-tab="full" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg>
+          <span>一键线刷</span>
+        </button>
+        <button class="nav-btn" data-tab="boot_avb" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14l-3.5-3.5 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6z"/></svg>
+          <span>单刷与 AVB</span>
+        </button>
+        <button class="nav-btn" data-tab="postboot" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm13.5-1l2.5 2.5L22 14l-1.4-1.4-2.1 2.1-1.1-1.1L16 15z"/></svg>
+          <span>开机收尾与模块</span>
+        </button>
+        <button class="nav-btn" data-tab="verify" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          <span>校验与取证</span>
+        </button>
+        <button class="nav-btn" data-tab="guide" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm1 15H9v-2h6v2zm0-4H9v-2h6v2zm-2-5V3.5L17.5 8H13z"/></svg>
+          <span>指南与致谢</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="dryrun-row">
+          <div class="dryrun-label-wrap">
+            <span class="dryrun-label">模拟演练 (DryRun)</span>
+            <span class="help-dot" title="开启后仅执行镜像校验并打印预计命令，绝不向平板写入任何数据">?</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="global-dryrun" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button class="btn btn-outline btn-block btn-sm" id="btn-pick-pkg">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg>
+          <span>选择线刷包目录</span>
+        </button>
+        <div class="pkg-path-hint" id="sidebar-pkg-hint" title="">正在定位线刷包...</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Unified Top Device Status Strip -->
+      <header class="topbar">
+        <div class="device-strip">
+          <span class="status-dot" id="strip-dot"></span>
+          <span class="strip-text" id="strip-device-text">未连接设备（请进入 Fastboot 或开启 USB 调试）</span>
+          <span class="pill-dryrun hidden" id="topbar-dryrun-pill">演练模式 · 不会写入设备</span>
+        </div>
+        <div class="topbar-right">
+          <span class="strip-pkg" id="strip-pkg-text">未加载线刷包</span>
+          <button class="btn btn-outline btn-sm" id="btn-refresh-dev">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M17.65 6.35A7.96 7.96 0 0012 4a8 8 0 108 8h-2a6 6 0 11-1.76-4.24L13 11h7V4l-2.35 2.35z"/></svg>
+            <span>刷新设备</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contextual Banners (Warnings/Errors Only) -->
+      <div class="banner banner-amber hidden" id="dryrun-banner">
+        <span><strong>模拟演练已开启：</strong>离线校验照常执行，但 Fastboot / ADB 写入仅做模拟日志输出，不会修改物理设备。</span>
+      </div>
+      <div class="banner banner-rose hidden" id="device-error-banner"></div>
+
+      <!-- Scrollable Workspace Content -->
+      <main class="workspace-scroll">
+        <!-- ==================== TAB 1: FULL FLASH ==================== -->
+        <section class="tab-panel active" id="tab-full">
+          <div class="page-head">
+            <div>
+              <h1>一键完整线刷</h1>
+              <p class="subtitle">自动切至 A 槽并禁用 AVB，自动校验镜像完整性，按安全顺序刷入底层固件与 HyperOS 系统。</p>
+            </div>
+            <span class="pill-muted" id="full-pkg-badge">D09 完整线刷</span>
+          </div>
+
+          <!-- Step 1: Compact Boot Image Grid -->
+          <div class="card card-compact">
+            <div class="card-head">
+              <h2>1. 选择启动镜像</h2>
+              <span class="muted-meta" id="selected-boot-meta">写入 boot_a · 自动校验 deep 参数</span>
+            </div>
+            <div class="boot-grid" id="full-boot-grid">
+              <div class="empty-hint">未检测到 <code>资料与清单\image_hashes.json</code>，请点击左下角「选择线刷包目录」。</div>
+            </div>
+          </div>
+
+          <!-- Step 2 & Step 3 -->
+          <div class="two-col">
+            <div class="card card-compact">
+              <div class="card-head">
+                <h2>2. 数据策略与选项</h2>
+                <span class="muted-meta">跨版本首次刷入请双清</span>
+              </div>
+
+              <div class="segmented" id="wipe-segmented">
+                <button class="seg-opt" data-wipe="false">保留数据（同系覆盖）</button>
+                <button class="seg-opt active danger" data-wipe="true">双清重刷（清除数据）</button>
+              </div>
+
+              <div class="callout callout-rose" id="wipe-warning-box">
+                <strong>双清警告：</strong>将擦除 <code>userdata</code> 与 <code>metadata</code>，平板全部个人数据将被清空，请提前备份。
+              </div>
+
+              <div class="check-group">
+                <label class="check-row">
+                  <input type="checkbox" id="chk-auto-reboot" checked />
+                  <span>刷写完成后自动重启进入系统</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="chk-skip-fw" />
+                  <span>跳过 18 枚 OS3.0.304 底层固件（仅覆盖核心系统时勾选）</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card card-compact">
+              <div class="card-head">
+                <div>
+                  <h2>3. 执行进度</h2>
+                  <p class="card-sub" id="pipeline-status-text">就绪，等待开始刷机</p>
+                </div>
+                <strong class="pct-big" id="pipeline-pct">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="pipeline-bar" style="width:0%"></div>
+              </div>
+              <ol class="stepper" id="full-stepper">
+                <li data-step="preflight"><span class="st-dot"></span><div class="st-line"><strong>前置校验与门禁</strong><span>SHA-256 · AVB0 · Boot v3 · elish</span></div></li>
+                <li data-step="slot_a"><span class="st-dot"></span><div class="st-line"><strong>切换并锁定 A 槽</strong><span>set_active a 并复核当前槽位</span></div></li>
+                <li data-step="avb_a"><span class="st-dot"></span><div class="st-line"><strong>显式禁用 A 槽 AVB</strong><span>写入 vbmeta_a 与 vbmeta_system_a</span></div></li>
+                <li data-step="firmware"><span class="st-dot"></span><div class="st-line"><strong>刷写 18 枚底层固件</strong><span>双槽固件与 cust 共 35 条指令</span></div></li>
+                <li data-step="core_super"><span class="st-dot"></span><div class="st-line"><strong>刷写核心与系统</strong><span>boot_a · vendor_boot_a · dtbo_a · super</span></div></li>
+                <li data-step="finalize"><span class="st-dot"></span><div class="st-line"><strong>激活、清数据与重启</strong><span>复核 A 槽 · 可选双清 · 重启</span></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: BOOT & AVB ==================== -->
+        <section class="tab-panel" id="tab-boot_avb">
+          <div class="page-head">
+            <div>
+              <h1>单刷 Boot 与高级工具</h1>
+              <p class="subtitle">老用户无损升级内核或切换 Recovery 无需清数据；所有 AVB 禁用均强制显式指定槽位。</p>
+            </div>
+          </div>
+
+          <div class="two-col two-col-start">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>单刷当前槽位 Boot</h2>
+                  <p class="card-sub">自动识别当前活动槽位（A/B），仅写入该槽 boot，不擦除数据</p>
+                </div>
+                <span class="pill-muted">保留数据</span>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">选择包内镜像或浏览本地 .img 文件</label>
+                <div class="inline-row">
+                  <select class="select" id="single-boot-select"></select>
+                  <button class="btn btn-outline btn-sm" id="btn-pick-custom-boot">浏览 .img</button>
+                </div>
+              </div>
+
+              <div class="inspect-box" id="single-boot-inspect">
+                <div class="inspect-row"><span>文件</span><strong id="sb-name">—</strong></div>
+                <div class="inspect-row"><span>Boot Header</span><strong id="sb-header">—</strong></div>
+                <div class="inspect-row"><span>休眠内核参数</span><strong id="sb-deep">—</strong></div>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="chk-sb-reboot" checked />
+                <span>刷入完成后自动重启平板</span>
+              </label>
+
+              <button class="btn btn-primary btn-block" id="btn-flash-single-boot">刷入 Boot</button>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>单独禁用 AVB 验证</h2>
+                    <p class="card-sub">自动附加 --disable-verity --disable-verification，绝不无槽位写入</p>
+                  </div>
+                </div>
+                <div class="radio-stack" id="avb-slot-radios">
+                  <label class="radio-card active">
+                    <input type="radio" name="avbSlot" value="a" checked />
+                    <div><strong>仅 A 槽（推荐）</strong><small>显式写入 vbmeta_a 与 vbmeta_system_a</small></div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="avbSlot" value="both" />
+                    <div><strong>A + B 双槽同时禁用</strong><small>显式写入 vbmeta_a/b 与 vbmeta_system_a/b</small></div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="avbSlot" value="current" />
+                    <div><strong>仅当前活动槽位</strong><small>读取 current-slot 后显式写入对应槽位</small></div>
+                  </label>
+                </div>
+                <button class="btn btn-outline btn-block" id="btn-disable-avb">禁用 AVB 验证</button>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>活动槽位切换与重启</h2>
+                    <p class="card-sub">快捷重启自动适配 Fastboot 与 ADB 连接状态</p>
+                  </div>
+                </div>
+                <div class="btn-grid-2">
+                  <button class="btn btn-outline" id="btn-slot-a">切换至 A 槽</button>
+                  <button class="btn btn-outline" id="btn-slot-b">切换至 B 槽</button>
+                </div>
+                <div class="divider"></div>
+                <div class="btn-grid-4">
+                  <button class="btn btn-soft btn-sm" data-reboot="system">重启系统</button>
+                  <button class="btn btn-soft btn-sm" data-reboot="bootloader">进 Fastboot</button>
+                  <button class="btn btn-soft btn-sm" data-reboot="recovery">进 Recovery</button>
+                  <button class="btn btn-soft btn-sm" data-reboot="fastbootd">进 Fastbootd</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: POSTBOOT & MODULES ==================== -->
+        <section class="tab-panel" id="tab-postboot">
+          <div class="page-head">
+            <div>
+              <h1>开机收尾与模块管理</h1>
+              <p class="subtitle">开机并开启 USB 调试后，安装官方 KernelSU v3.3.2 管理器并按需配置磁吸键盘修复与省电模块。</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-refresh-health">重新检测</button>
+          </div>
+
+          <div class="banner banner-rose hidden" id="pogo-usb-conflict-banner">
+            <span><strong>检测到已废弃模块 <code>elish_pogo_usb</code> 处于启用态：</strong>会触发 KeyboardAuthHelper 软重启循环，建议立即停用并移除。</span>
+            <button class="btn btn-danger btn-sm" id="btn-disable-old-pogo">立即停用</button>
+          </div>
+
+          <div class="health-grid">
+            <div class="stat-card">
+              <span class="stat-k">休眠模式 (mem_sleep)</span>
+              <strong class="stat-v" id="h-memsleep">未检测</strong>
+              <small class="stat-m">无键盘 [deep] · 键盘自动 [s2idle]</small>
+            </div>
+            <div class="stat-card">
+              <span class="stat-k">防重启模块 (pm_keep)</span>
+              <strong class="stat-v" id="h-pmkeep">未检测</strong>
+              <small class="stat-m">vendor_a 原生 pm_keep_c29.ko</small>
+            </div>
+            <div class="stat-card">
+              <span class="stat-k">Pogo 总线 (a800000.ssusb)</span>
+              <strong class="stat-v" id="h-pogo-usb">未检测</strong>
+              <small class="stat-m">无键盘默认 auto / suspended</small>
+            </div>
+            <div class="stat-card">
+              <span class="stat-k">KernelSU 与 Root</span>
+              <strong class="stat-v" id="h-ksu">未检测</strong>
+              <small class="stat-m" id="h-ksu-sub">点击「重新检测」获取实时状态</small>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Step A · 安装官方 KernelSU Manager</h2>
+                <p class="card-sub">安装前自动校验官方 APK v2 签名证书（827 B · c371061b...2d2d6）</p>
+              </div>
+              <span class="pill-muted" id="ksu-apk-badge">待检测</span>
+            </div>
+            <div class="apk-bar">
+              <div class="apk-info">
+                <strong id="ksu-apk-name">未在包内发现 KernelSU APK</strong>
+                <small id="ksu-apk-meta">自动搜索 KernelSU_v3.3.2_附加\*.apk</small>
+              </div>
+              <button class="btn btn-primary" id="btn-install-ksu">安装管理器</button>
+            </div>
+            <div class="callout callout-amber">
+              <strong>非 GKI 4.19 提醒：</strong>安装后打开一次完成初始化即可，<strong>严禁在 KernelSU Manager 内点击「更新内核」</strong>。
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Step B · 按需安装 KernelSU 模块</h2>
+                <p class="card-sub">已授权 Shell Root 时自动通过 ksud 安装；未授权时自动推送至平板 Download/elish_v1.2_模块/</p>
+              </div>
+              <button class="btn btn-primary" id="btn-install-modules" disabled>安装所选模块</button>
+            </div>
+            <div class="module-list" id="module-list">
+              <div class="empty-hint">未发现随包附带的 KernelSU 模块 ZIP。</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: VERIFY & DIAGNOSTICS ==================== -->
+        <section class="tab-panel" id="tab-verify">
+          <div class="page-head">
+            <div>
+              <h1>镜像校验与诊断导出</h1>
+              <p class="subtitle">离线校验全部镜像 SHA-256、Boot Header v3、AVB0 头部与官方 APK v2 签名，支持一键导出自动脱敏诊断包。</p>
+            </div>
+            <div class="inline-row">
+              <button class="btn btn-outline" id="btn-export-diag">导出诊断包</button>
+              <button class="btn btn-primary" id="btn-verify-all">校验镜像</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="verify-toolbar">
+              <div class="segmented segmented-sm" id="verify-filter">
+                <button class="seg-opt active" data-vf="all">全部 (<span id="vf-count-all">0</span>)</button>
+                <button class="seg-opt" data-vf="boot_avb">启动与 AVB</button>
+                <button class="seg-opt" data-vf="fail">仅异常</button>
+              </div>
+              <span class="verify-summary" id="verify-summary-line">点击「校验镜像」开始离线全量校验</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>文件名</th>
+                    <th>目标分区</th>
+                    <th>大小</th>
+                    <th>头部核验</th>
+                    <th>校验结果</th>
+                  </tr>
+                </thead>
+                <tbody id="verify-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: GUIDE & CREDITS ==================== -->
+        <section class="tab-panel" id="tab-guide">
+          <div class="page-head">
+            <div>
+              <h1>指南与致谢</h1>
+              <p class="subtitle">完整保留上游 D09 移植包与社区贡献者署名，操作前请务必留意下方三条硬件红线。</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h2>快速上手指南</h2>
+              <ol class="guide-steps">
+                <li><strong>第一步 · 完整线刷</strong>：平板关机后长按「电源 + 音量下」进入 Fastboot 并连接电脑，切换到「一键线刷」选择启动镜像（需 Root 选 <code>boot_ksu_v332_d09.img</code>），首次跨系统刷入选择「双清重刷」，点击底部「开始刷机」即可。工具会自动先切至 A 槽并显式禁用 <code>vbmeta_a</code>，彻底避免 B 槽无法开机。</li>
+                <li><strong>第二步 · 开机收尾</strong>：完成首次开机向导并打开「开发者选项 → USB 调试」后，切换到「开机收尾与模块」安装官方 KernelSU v3.3.2 管理器；若使用<strong>小米原装磁吸键盘</strong>，勾选安装 <code>pogo_kb_fix v1.0.2</code>（内置自动 <code>s2idle</code> 防睡死保护），无键盘用户切勿勾选以保持 <code>deep</code> 极致待机。</li>
+              </ol>
+
+              <div class="callout callout-rose">
+                <strong class="redline-title">三条安全红线</strong>
+                <ol class="redline-list">
+                  <li><strong>严禁更新 KernelSU 内核</strong>：<code>elish</code> 为 <code>4.19.325</code> 非 GKI 内核且依赖 <code>pm_keep_c29.ko</code>，切勿在 KSU 管理器内点击「更新内核」。</li>
+                  <li><strong>严禁安装已废弃的 <code>elish_pogo_usb.zip</code></strong>：会导致 <code>KeyboardAuthHelper</code> 软重启循环，磁吸键盘用户请统一使用 <code>pogo_kb_fix v1.0.2</code>。</li>
+                  <li><strong>磁吸键盘自动 <code>s2idle</code> 防睡死</strong>：磁吸键盘与 <code>deep</code> 叠加会导致待机睡死，<code>pogo_kb_fix v1.0.2</code> 与 <code>elish_power_ab v1.0.3</code> 会自动切至 <code>s2idle</code>，卸载模块并重启后自动恢复 <code>deep</code>。</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>上游来源与致谢</h2>
+              <ul class="credits-list">
+                <li><strong>@sekuro_cn</strong>：HyperOS 4.0.6.13 D09 原移植整合包、魔改音质音效与 Rust 声音引擎、8 扬声器功放零轮询守护及防重启模块 <code>pm_keep_c29.ko</code></li>
+                <li><strong>大硕鼠（大硕鼠12138）</strong>：D09 多应用音量与深度休眠整合修复、<code>elish_power_ab</code> / <code>elish_multiapp_volume</code> 模块及本开源刷机工具</li>
+                <li><strong>justistab3-bot</strong>：KernelSU LKM 4.19.325 非 GKI 适配（<code>elish-ksu-v331-lkm</code> / <code>v3.3.2-elish-4.19.325</code>）</li>
+                <li><strong>workbuddy（酷安社区）</strong>：<code>pogo_kb_fix</code> 原作者（2 字节 <code>.rodata</code> <code>"83" → "KB"</code> 补丁修复磁吸键盘假拔下）</li>
+                <li><strong>@mytiantian_是天天吖</strong>：<code>elish</code> HyperOS 3.0.304 底包</li>
+                <li><strong>@Gerose</strong>：<code>dagu</code> HyperOS 4.0.4.1 及 11.16 修改版内核</li>
+                <li><strong>梦归 / harbiu / Tabbb3</strong>：Adreno 驱动、磁吸键盘方案与原图形化刷机方案参考</li>
+                <li><strong>雾雨落残樱 &amp; 杀戮碎岛つ</strong>：网盘国内分流补链及酷安原帖所有协助复现与测试的热心机友</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Anchored Primary CTA Bar for Tab 1 (Always Above the Fold) -->
+      <footer class="tab1-cta-bar" id="tab1-cta-bar">
+        <div class="cta-summary">
+          <span class="cta-summary-main" id="cta-summary-main">未选择启动镜像</span>
+          <span class="cta-summary-sub" id="cta-summary-sub">双清重刷 · 刷完自动重启</span>
+        </div>
+        <button class="btn btn-primary btn-cta" id="btn-start-full-flash">开始刷机</button>
+      </footer>
+
+      <!-- Bottom Collapsible Live Console Drawer (Light Bar when Collapsed, Dark Console when Expanded) -->
+      <section class="console-drawer collapsed" id="console-drawer">
+        <div class="console-bar" id="console-toggle-bar">
+          <div class="console-left">
+            <span class="console-indicator" id="console-indicator"></span>
+            <span class="console-status-text" id="console-status">就绪 · 点击展开实时日志</span>
+            <div class="mini-progress"><div class="mini-progress-fill" id="drawer-progress-fill" style="width:0%"></div></div>
+            <span class="drawer-pct" id="drawer-pct">0%</span>
+          </div>
+          <div class="console-actions" onclick="event.stopPropagation()">
+            <button class="btn btn-danger btn-xs hidden" id="btn-stop-task">停止任务</button>
+            <button class="btn btn-ghost btn-xs" id="btn-copy-log">复制</button>
+            <button class="btn btn-ghost btn-xs" id="btn-clear-log">清空</button>
+            <button class="btn btn-ghost btn-xs" id="btn-open-logs">日志目录</button>
+            <button class="btn btn-outline btn-xs" id="btn-toggle-drawer">展开日志 ▲</button>
+          </div>
+        </div>
+        <div class="console-body" id="console-output"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Double-Confirmation Modal for Full Flash -->
+  <div class="modal-scrim hidden" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="modal-title">确认开始完整线刷</h2>
+      <p class="modal-sub" id="modal-summary"></p>
+      <div class="callout callout-rose hidden" id="modal-wipe-alert">
+        <strong>高危操作二次确认：</strong>您选择了「双清重刷」，将永久擦除 <code>userdata</code> 与 <code>metadata</code> 分区全部数据。请在下方输入大写 <code>YES</code> 以继续。
+        <input type="text" class="text-input" id="modal-yes-input" placeholder="输入 YES 解锁确认按钮" autocomplete="off" />
+      </div>
+      <ul class="modal-list">
+        <li>仅限已解锁 BL 的小米平板 5 Pro (<code>elish</code>)，刷写期间切勿拔线或断电。</li>
+        <li>程序将先执行 <code>set_active a</code> 并复核槽位，再显式禁用 <code>vbmeta_a</code> / <code>vbmeta_system_a</code>。</li>
+        <li>若任意前置安全门禁失败，程序将零写入中止。</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="btn-modal-cancel">取消</button>
+        <button class="btn btn-primary" id="btn-modal-confirm">确认刷机</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

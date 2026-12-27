@@ -2,31 +2,28 @@
 
 本项目遵循语义化版本号记录变更；完整线刷整合包仅在攒够经实机验证的修复时重打包发布，小改动与诊断工具优先通过文档、独立 KernelSU 模块或工具包迭代。
 
-## [v1.2 Full Bundle & elish_open_flasher v1.1.0] — 2026-12-28
+## [v1.2.4] — 2026-12-28
 
 ### Added & Fixed
-- **开源零依赖 PowerShell 5.1 线刷与开机收尾工具 [`tools/flasher/`](./tools/flasher/) (`elish_open_flasher-v1.1.0.zip`)**：
-  - 基于对闭源 `elish刷机工具.exe` 及旧版脚本的只读取证审计（详见 [`docs/FLASHER_AUDIT.md`](./docs/FLASHER_AUDIT.md)），全面替代闭源启动器与旧版无槽位脚本；
-  - 彻底根治 Slot-B AVB 错槽 Bug：完整线刷前先执行 `fastboot set_active a` 并复核 `current-slot == a`，随后显式执行 `--disable-verity --disable-verification flash vbmeta_a` / `vbmeta_system_a`；
-  - 所有 `fastboot.exe` / `adb.exe` 调用全面改用 `System.Diagnostics.Process` 独立重定向 stdout/stderr（仅按退出码判错，彻底消除 PS 5.1 下正常 `stderr` 触发假报错的问题）；
-  - 新增 **模式 [2] 开机后一键收尾向导**：一键安装官方 KernelSU Manager v3.3.2，并单问确认是否使用小米原装磁吸键盘以自动校验安装（或推送）`pogo_kb_fix-v1.0.1.zip`、自动禁用/标记卸载已废弃 `elish_pogo_usb`，并在 `finally` 中强制执行 `adb kill-server` 防锁目录。
-- **全合一傻瓜版完整线刷包 `v1.2`（`elish_os4_D09_大硕鼠_v1.2_完整线刷包.7z`）**：
-  - 全部 `27 / 27` 枚分区镜像 100% 逐字节沿用 `v1.1` 已实机验收基线，仅将 `boot_ksu_v331.img` 恢复清晰命名 `boot_ksu_v332_d09.img`；
-  - 彻底清除 `elish刷机工具.exe`、`boot_ksu_v331.img`、`elish_pogo_usb.zip`、`KernelSU_v3.3.1_附加` 及旧版无槽位脚本；同步收录 `pogo_kb_fix-v1.0.1.zip`、`elish_power_ab-v1.0.2.zip`、`elish_multiapp_volume-v1.3.1.zip`、`elish_otg_hdd_recover-v1.0.0-beta.zip`、`elish_diag_collector-v1.2.0.zip` 与 `collect_elish_diag.sh`；详见 [`docs/BUILD_VERIFY_REPORT_v1.2.md`](./docs/BUILD_VERIFY_REPORT_v1.2.md)。
+- **开源单文件 Go + WebView2 图形刷机工具 [`tools/flasher/`](./tools/flasher/) (`elish_open_flasher-v2.1.0-win64.zip` → `双击打开_elish刷机工具.exe`)**：
+  - 采用纯 Go (`CGO_ENABLED=0`) + Windows 内置 Edge WebView2 构建（`-trimpath -ldflags="-H=windowsgui -s -w"`，无 UPX、无黑框控制台、内嵌 `PerMonitorV2` 清单与高分屏矢量图标），全面替代旧版闭源工具及所有 `.bat`/`.ps1` 脚本；
+  - 根治 Slot-B AVB 错槽 Bug：完整线刷前先执行 `fastboot set_active a` 并复核 `current-slot == a`，再显式执行 `--disable-verity --disable-verification` 写入 `vbmeta_a` / `vbmeta_system_a`；
+  - 5 标签极简工作台：一键完整线刷（含 DryRun 模拟演练防呆联动与双清二次确认）、单刷 Boot 与显式 AVB / 切槽 / 快捷重启、开机收尾与模块管理（实时健康检测、官方 KSU APK v2 签名核验、自动清理 `elish_pogo_usb`、退出必执行 `adb kill-server`）、全量 27 镜像离线校验与 PII 脱敏诊断包导出、指南与致谢。
+- **磁吸键盘防睡死闭环（`pogo_kb_fix-v1.0.2.zip` & `elish_power_ab-v1.0.3.zip`）**：
+  - `pogo_kb_fix-v1.0.2.zip`（致谢 `workbuddy` / 酷安社区）：逐字节保留 2 字节 `.rodata` 补丁 `pogo_kb_daemon_patched`（`bec1e1cb...72e5`），新增开机自动切换 `mem_sleep=s2idle` 守卫彻底消除磁吸键盘与 `deep` 叠加导致的待机睡死（卸载重启自动恢复 `deep`）；
+  - `elish_power_ab-v1.0.3.zip`：保持 `pm_keep_guard.sh`、`config.conf` 与无键盘 `deep` 省电策略零回归；检测到 `pogo_kb_fix` 启用时自动跳过 `deep`（`SKIPPED_POGO_KB_ACTIVE`）并切回 `s2idle`，`toggle_pogo.sh deep-on` 默认拒绝误切（`--force` 仍强制核验 `pm_keep_c29.ko` 哈希）。
+- **完整整合线刷包 `v1.2`（`elish_os4_D09_大硕鼠_v1.2_完整线刷包.7z`，`6,724,835,928` B）**：
+  - 全部 `27 / 27` 枚分区镜像 100% 逐字节沿用 `v1.1` 已实机验收基线（仅恢复清晰命名 `boot_ksu_v332_d09.img`）；
+  - 全面换用 `双击打开_elish刷机工具.exe`（`v2.1.0`）并内置 `pogo_kb_fix-v1.0.2.zip`、`elish_power_ab-v1.0.3.zip`、`elish_multiapp_volume-v1.3.1.zip`、`elish_otg_hdd_recover-v1.0.0-beta.zip`、`elish_diag_collector-v1.2.0.zip` 与 `collect_elish_diag.sh`；详见 [`docs/BUILD_VERIFY_REPORT_v1.2.md`](./docs/BUILD_VERIFY_REPORT_v1.2.md)。
 
 ## [v1.2.3] — 2026-12-28
 
 ### Added & Fixed
-- **新增 `pogo_kb_fix-v1.0.2.zip`（仅限原装磁吸键盘用户，致谢 `workbuddy` / 酷安社区）**：
+- **新增 `pogo_kb_fix-v1.0.1.zip`（仅限原装磁吸键盘用户，致谢 `workbuddy` / 酷安社区）**：
   - 逐字节保留经审计的 2 字节 `.rodata` 补丁版 `pogo_kb_daemon_patched`（`13,272` B，SHA-256 `bec1e1cb4fdb57d9f4ef7487faa0a406a2af6199cf857be18b739efd423c72e5`，仅修改偏移 `0x0b61..0x0b62`：`"83"` → `"KB"`），修复 `irq_count()` 误读触屏中断计数引发的假拔下与键盘断连；
-  - **新增自动 `s2idle` 防睡死守卫**：开机确认 `pogo_kb_daemon_patched` 运行后自动将 `/sys/power/mem_sleep` 切换并回读校验为 `[s2idle]`，消除原装磁吸键盘与 `mem_sleep=deep` 叠加导致的待机睡死（休眠后无法唤醒）；禁用或卸载模块并重启后自动恢复 `deep`；
-  - 保留 `customize.sh`（校验 `elish` 机型并在检测到已废弃 `elish_pogo_usb` 处于启用态时中止安装）、`uninstall.sh`（精准停止 `pogo_kb_daemon_patched` 并清理模块日志）、`128 KB` 日志截断与 `0644` 权限，以及 `service.sh` 开机等待超时安全退出保护。
-- **正式废弃 `elish_pogo_usb.zip`（`v1.0.0-beta`）**：
-  - 确认旧模块修改 `elish.xml`（`support_iic_keyboard=false` / `support_usb_keyboard=true`）会触发 `system_server` 内 `com.android.server.input.padkeyboard.KeyboardAuthHelper` / `MiDevAuthService` `SecurityException` 导致软重启循环，已在 `README.md` 标明废弃并引导迁移至 `pogo_kb_fix-v1.0.2.zip`。
-- **`elish_power_ab` 升级至 `v1.0.3`（与 `pogo_kb_fix` 双向防睡死联动）**：
-  - 保持 `pm_keep_guard.sh`、`boot-completed.sh`、`config.conf`、无键盘用户的 `mem_sleep_default=deep` 及 `a600000.ssusb` 行为零改动；
-  - `service.sh` 检测到启用态 `/data/adb/modules/pogo_kb_fix` 时自动跳过 `deep`（`deep_policy=SKIPPED_POGO_KB_ACTIVE`），若当前为 `[deep]` 则主动切回 `s2idle` 并保持 `pogo_kb_daemon_patched` 运行；
-  - `toggle_pogo.sh` 识别双进程 PID，`status`（严格只读）输出 `deep_policy=SKIPPED_POGO_KB_ACTIVE`；`deep-on` 在 `pogo_kb_fix` 启用时默认拒绝切换（需 `--force` 显式覆盖，且 `--force` 绝不绕过 `pm_keep_c29.ko` 哈希验证），并对启用态 `elish_pogo_usb` 输出明确告警与拒绝启动保护。
+  - 补充 `customize.sh`、`uninstall.sh`、`128 KB` 日志上限与启动超时保护。
+- **正式废弃 `elish_pogo_usb.zip`（`v1.0.0-beta`）**：确认旧模块修改 `elish.xml` 触发 `KeyboardAuthHelper` 软重启循环，引导迁移至 `pogo_kb_fix`。
+- **`elish_power_ab` 升级至 `v1.0.2`**：新增 `pogo_kb_fix` 与 `pogo_kb_daemon_patched` 进程及启停兼容（后续在 `v1.2.4` 中升级为 `v1.0.3` 增加 `s2idle` 防睡死联动）。
 
 ## [v1.2.2] — 2026-12-27
 
